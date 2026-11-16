@@ -1,0 +1,39 @@
+Release notes;
+<en-US>
+🚗 V1.60 Release
+Features included in this release:
+• Added a brand-new app icon, including the round and adaptive versions
+• Updated the light and dark splash screens
+• Updated the notification icon shown in the status bar
+• Updated the web app (PWA) icons
+</en-US>
+<ar>
+🚗 V1.60 Release
+الميزات المدرجة في هذا الإصدار:
+• تمت إضافة أيقونة تطبيق جديدة، بما في ذلك النسختان الدائرية والتكيفية
+• تم تحديث شاشات البداية الفاتحة والداكنة
+• تم تحديث أيقونة الإشعارات الظاهرة في شريط الحالة
+• تم تحديث أيقونات نسخة الويب
+</ar>
+<es-ES>
+🚗 V1.60 Release:
+• Se añadió un nuevo icono de la aplicación, incluidas las versiones redonda y adaptable
+• Se actualizaron las pantallas de inicio clara y oscura
+• Se actualizó el icono de notificación que aparece en la barra de estado
+• Se actualizaron los iconos de la versión web
+</es-ES>
+<fr-FR>
+🚗 V1.60 Release
+Fonctionnalités incluses dans cette version :
+• Ajout d'une nouvelle icône d'application, y compris les versions ronde et adaptative
+• Mise à jour des écrans de démarrage clair et sombre
+• Mise à jour de l'icône de notification affichée dans la barre d'état
+• Mise à jour des icônes de la version web
+</fr-FR>
+<pt-PT>
+🚗 V1.60 Release:
+• Adição de um novo ícone da aplicação, incluindo as versões redonda e adaptável
+• Atualização dos ecrãs de arranque claro e escuro
+• Atualização do ícone de notificação apresentado na barra de estado
+• Atualização dos ícones da versão web
+</pt-PT>

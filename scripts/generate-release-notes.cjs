@@ -93,8 +93,9 @@ function getChangedPaths(hash) {
 // Version
 // ---------------------------------------------------------------------------
 function readGradle(txt) {
-  const code = txt.match(/versionCode\s+(\d+)/);
-  const name = txt.match(/versionName\s+"([^"]+)"/);
+  // Supports both Groovy styles: `versionCode 60` and `versionCode = 60`.
+  const code = txt.match(/versionCode\s*=?\s*(\d+)/);
+  const name = txt.match(/versionName\s*=?\s*"([^"]+)"/);
   return { versionCode: code ? code[1] : null, versionName: name ? name[1] : null };
 }
 
@@ -330,7 +331,16 @@ const KNOWN_PHRASES = [
     pt: 'Adição da leitura e descodificação do VIN',
   },
   {
-    test: /image|photo|picture|logo|splash|icon/i,
+    test: /app icon|launcher icon|adaptive icon|splash screen|notification icon|pwa icon|web app icon/i,
+    cat: 'update',
+    en: 'Updated the app icon and splash screens',
+    ar: 'تم تحديث أيقونة التطبيق وشاشات البداية',
+    es: 'Se actualizaron el icono de la aplicación y las pantallas de inicio',
+    fr: "Mise à jour de l'icône de l'application et des écrans de démarrage",
+    pt: 'Atualização do ícone da aplicação e dos ecrãs de arranque',
+  },
+  {
+    test: /brand logo|make logo|car images|car photos|car pictures|logo/i,
     cat: 'feature',
     en: 'Added car images and brand logos',
     ar: 'إضافة صور السيارات وشعارات الماركات',
@@ -504,7 +514,7 @@ function escRegex(s) {
 // ---------------------------------------------------------------------------
 // Commit -> bullets
 // ---------------------------------------------------------------------------
-const VERB_RE = /\b(add(?:ed|ing)?|fix(?:ed|es)?|correct(?:ed)?|update(?:d)?|remove(?:d)?|improve(?:d)?|support|start|adjust(?:ed)?|change(?:ed)?|translat(?:ed)?|sort(?:ed)?|bump(?:ed)?)\b/i;
+const VERB_RE = /\b(add(?:ed|ing)?|fix(?:ed|es)?|correct(?:ed)?|update(?:d)?|remove(?:d)?|improve(?:d)?|support|start|adjust(?:ed)?|change(?:ed)?|translat(?:ed)?|sort(?:ed)?|bump(?:ed)?|rework(?:ed)?|replace(?:d)?|redesign(?:ed)?|refresh(?:ed)?|regenerat(?:e|ed)|red(?:rawn|raw)|new)\b/i;
 
 /** Split compound subjects like "added backup & fixed audi engines". */
 function splitActions(subject) {
