@@ -5,6 +5,7 @@ import { IonReactRouter } from '@ionic/react-router';
 import { Route, Redirect, useHistory, useLocation } from 'react-router-dom';
 import { Keyboard } from '@capacitor/keyboard';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor, SystemBars, SystemBarType, SystemBarsStyle } from '@capacitor/core';
 
 /* Core CSS required for Ionic components to work properly */
@@ -29,6 +30,7 @@ import { useVehicleStore } from './store/vehicleStore';
 import { preloadAllMakes } from './services/serviceConfigService';
 import { initPreferencesCache } from './services/preferencesService';
 import { getString, setItem } from './services/preferencesService';
+import { buildWidgetSummary, publishWidgetSummary } from './services/widgetService';
 import {
   scheduleMileageReminders,
   cancelMileageReminders,
@@ -168,6 +170,39 @@ const AppContent: React.FC<{ onFirstLaunchPrompt: () => void }> = ({ onFirstLaun
     };
   }, [history]);
 
+  // Handle home-screen widget deep links (carservice://open?vehicle=<id>&tab=<tab>).
+  // Cold start -> getLaunchUrl(); warm start (singleTask onNewIntent) -> appUrlOpen.
+  useEffect(() => {
+    const openDeepLink = (url: string | null | undefined) => {
+      if (!url) return;
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'carservice:') return;
+        const vehicleId = parsed.searchParams.get('vehicle');
+        if (!vehicleId) return;
+        const tab = parsed.searchParams.get('tab') || 'upcoming';
+        if (tab === 'fuel') {
+          history.push(`/vehicle/${vehicleId}/fuel`);
+        } else {
+          history.push(`/vehicle/${vehicleId}?tab=${tab}`);
+        }
+      } catch {
+        // ignore malformed deep links
+      }
+    };
+
+    CapacitorApp.getLaunchUrl()
+      .then(res => openDeepLink(res?.url))
+      .catch(() => {});
+    const subscription = CapacitorApp.addListener('appUrlOpen', event =>
+      openDeepLink(event.url)
+    );
+
+    return () => {
+      subscription.then(s => s.remove());
+    };
+  }, [history]);
+
   return (
     <IonSplitPane contentId="main">
       <Menu />
@@ -190,8 +225,23 @@ const AppContent: React.FC<{ onFirstLaunchPrompt: () => void }> = ({ onFirstLaun
   );
 };
 
+/** Publish the home-screen widget from the current store snapshot. */
+const publishCurrentWidget = () => {
+  const state = useVehicleStore.getState();
+  publishWidgetSummary(
+    buildWidgetSummary(
+      state.vehicles,
+      state.serviceIntervals,
+      state.vehicleDocuments,
+      state.serviceRecords,
+      state.fuelRecords
+    )
+  ).catch(() => {});
+};
+
 const App: React.FC = () => {
   const loadData = useVehicleStore(s => s.loadData);
+  const loading = useVehicleStore(s => s.loading);
   const vehicles = useVehicleStore(s => s.vehicles);
   const serviceRecords = useVehicleStore(s => s.serviceRecords);
   const fuelRecords = useVehicleStore(s => s.fuelRecords);
@@ -242,6 +292,34 @@ const App: React.FC = () => {
         console.error('AdMob initialization failed:', error);
       }
     })();
+  }, []);
+
+  // Keep the home-screen widget in sync with store mutations (add/edit service,
+  // fuel, documents, mileage, records). Gated on `!loading` so the widget is
+  // never cleared with the store's initial empty arrays before loadData().
+  useEffect(() => {
+    if (loading) return;
+    publishCurrentWidget();
+  }, [loading, vehicles, serviceIntervals, serviceRecords, fuelRecords, vehicleDocuments]);
+
+  // Refresh the widget when the app returns to the foreground so date/month
+  // rollovers and any changes made elsewhere are reflected.
+  useEffect(() => {
+    const subscription = CapacitorApp.addListener('appStateChange', ({ isActive }) => {
+      if (isActive) publishCurrentWidget();
+    });
+    return () => {
+      subscription.then(s => s.remove());
+    };
+  }, []);
+
+  // Re-publish with the new language's strings when the app language changes.
+  useEffect(() => {
+    const handler = () => publishCurrentWidget();
+    i18n.on('languageChanged', handler);
+    return () => {
+      i18n.off('languageChanged', handler);
+    };
   }, []);
 
   // Handle notification scheduling once vehicles are loaded

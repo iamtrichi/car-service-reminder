@@ -545,6 +545,28 @@
     "exit": "خروج",
     "cancel": "إلغاء"
   },
+  "widget": {
+    "health": "الحالة",
+    "healthGood": "حالة جيدة",
+    "healthFair": "الصيانة تقترب",
+    "healthPoor": "الصيانة متأخرة",
+    "fuelThisMonth": "الوقود هذا الشهر",
+    "totalExpenses": "إجمالي المصاريف",
+    "maintenance": "الصيانة",
+    "other": "أخرى",
+    "nextService": "الصيانة القادمة",
+    "expenses": "المصاريف",
+    "thisMonth": "هذا الشهر",
+    "addService": "إضافة صيانة",
+    "logFuel": "وقود",
+    "expensesAction": "المصاريف",
+    "nextReminder": "التذكير القادم",
+    "last": "آخر",
+    "next": "القادم",
+    "refills": "تعبئات",
+    "noFuelData": "لا يوجد وقود",
+    "noExpenseData": "لا توجد مصاريف"
+  },
     "tour": {
     "welcomeTitle": "هل تريد جولة سريعة؟",
     "welcomeDesc": "سنرشدك لإضافة سيارتك الأولى والمستندات وسجلات الوقود والنفقات. يستغرق الأمر دقيقة فقط.",

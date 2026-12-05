@@ -4,4 +4,17 @@
     <string name="title_activity_main">Car Service Reminder</string>
     <string name="package_name">com.carservice.reminder</string>
     <string name="custom_url_scheme">com.carservice.reminder</string>
+    <string name="widget_label">Car Service Reminder</string>
+    <string name="widget_description">Shows your vehicle, its most urgent service, overall health, this month\'s expenses, and quick actions to add a service or log fuel.</string>
+    <string name="widget_no_vehicle">No vehicles yet</string>
+    <string name="widget_no_updates">All up to date</string>
+    <string name="widget_open_app">Open the app to add a vehicle</string>
+    <string name="widget_pending">%1$d pending</string>
+    <string name="widget_health">Health</string>
+    <string name="widget_health_good">Good</string>
+    <string name="widget_health_fair">Fair</string>
+    <string name="widget_health_poor">Poor</string>
+    <string name="widget_monthly">This month</string>
+    <string name="widget_add_service">+ Add Service</string>
+    <string name="widget_log_fuel">Log fuel</string>
 </resources>

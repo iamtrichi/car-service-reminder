@@ -545,6 +545,28 @@
     "exit": "Quitter",
     "cancel": "Annuler"
   },
+  "widget": {
+    "health": "État",
+    "healthGood": "Bon état",
+    "healthFair": "Entretien à prévoir",
+    "healthPoor": "Entretien en retard",
+    "fuelThisMonth": "Carburant ce mois",
+    "totalExpenses": "Dépenses totales",
+    "maintenance": "Entretien",
+    "other": "Autre",
+    "nextService": "Prochain entretien",
+    "expenses": "Dépenses",
+    "thisMonth": "Ce mois",
+    "addService": "Ajouter entretien",
+    "logFuel": "Carburant",
+    "expensesAction": "Dépenses",
+    "nextReminder": "Prochain rappel",
+    "last": "Dernier",
+    "next": "Prochain",
+    "refills": "pleins",
+    "noFuelData": "Aucun carburant",
+    "noExpenseData": "Aucune dépense"
+  },
     "tour": {
     "welcomeTitle": "Faire une visite rapide ?",
     "welcomeDesc": "Nous vous guiderons pour ajouter votre premier véhicule, vos documents, vos pleins et vos dépenses. Cela ne prend qu'une minute.",

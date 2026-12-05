@@ -24,7 +24,7 @@ import {
   IonAlert,
   IonFooter,
 } from '@ionic/react';
-import { useParams, useHistory } from 'react-router-dom';
+import { useParams, useHistory, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   create,
@@ -67,6 +67,7 @@ import ImageSelectModal from '../components/ImageSelectModal';
 const VehicleDetail: React.FC = () => {
   const { vehicleId } = useParams<{ vehicleId: string }>();
   const history = useHistory();
+  const location = useLocation();
   const { t } = useTranslation();
   const {
     vehicles,
@@ -134,6 +135,15 @@ const VehicleDetail: React.FC = () => {
   useEffect(() => {
     setChipMargin(document.documentElement.dir === 'rtl' ? '0px 0 0px 10px' : '0px 10px 0px 0px')
   }, [document.documentElement.dir])
+
+  // Deep-link support: honor a ?tab= query param (e.g. from the home-screen widget).
+  useEffect(() => {
+    const tab = new URLSearchParams(location.search).get('tab');
+    const allowed = ['upcoming', 'intervals', 'fluids', 'expenses'];
+    if (tab && allowed.includes(tab)) {
+      setActiveTab(tab as 'upcoming' | 'intervals' | 'fluids' | 'expenses');
+    }
+  }, [location.search]);
 
   const vehicle = vehicles.find(v => v.id === vehicleId);
   const intervals = serviceIntervals.filter(i => i.vehicleId === vehicleId);

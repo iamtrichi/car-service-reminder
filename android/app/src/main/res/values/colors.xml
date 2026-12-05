@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="splashBackground">#1b4f89</color>
+
+    <!-- Home-screen widget: light theme -->
+    <color name="widget_primary">#1761A0</color>
+    <color name="widget_secondary">#2680C2</color>
+    <color name="widget_background">#FFFFFF</color>
+    <color name="widget_bg_secondary">#F3F6FA</color>
+    <color name="widget_text_primary">#202124</color>
+    <color name="widget_text_secondary">#737373</color>
+    <color name="widget_divider">#E5E7EB</color>
+    <color name="widget_status_ok">#25834A</color>
+    <color name="widget_status_warning">#C27A16</color>
+    <color name="widget_status_overdue">#D64545</color>
+    <color name="widget_expense_circle">#1761A0</color>
+    <color name="widget_button_bg">#F3F6FA</color>
+    <color name="widget_button_primary">#1761A0</color>
+    <color name="widget_on_primary">#FFFFFF</color>
+    <color name="widget_progress_track">#E5E7EB</color>
 </resources>

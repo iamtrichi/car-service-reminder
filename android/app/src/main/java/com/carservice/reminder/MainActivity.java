@@ -21,6 +21,13 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Register the home-screen widget bridge as an *initial* plugin BEFORE
+        // super.onCreate: Capacitor bakes the JS plugin header map while the
+        // Bridge is created (inside BridgeActivity.load()), so plugins added via
+        // registerPlugin() afterwards are invisible to the web layer
+        // ("plugin is not implemented on android").
+        initialPlugins.add(WidgetBridgePlugin.class);
+
         // Must run AFTER super.onCreate: Capacitor's BridgeActivity applies
         // AppTheme.NoActionBar inside super.onCreate. Calling enable() earlier
         // forces Window.getDecorView() with the launch theme, which leaks a

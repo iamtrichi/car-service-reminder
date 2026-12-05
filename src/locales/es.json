@@ -545,6 +545,28 @@
     "exit": "Salir",
     "cancel": "Cancelar"
   },
+  "widget": {
+    "health": "Estado",
+    "healthGood": "Buen estado",
+    "healthFair": "Mantenimiento próximo",
+    "healthPoor": "Mantenimiento vencido",
+    "fuelThisMonth": "Combustible este mes",
+    "totalExpenses": "Gastos totales",
+    "maintenance": "Mantenimiento",
+    "other": "Otros",
+    "nextService": "Próximo servicio",
+    "expenses": "Gastos",
+    "thisMonth": "Este mes",
+    "addService": "Añadir servicio",
+    "logFuel": "Combustible",
+    "expensesAction": "Gastos",
+    "nextReminder": "Próximo recordatorio",
+    "last": "Último",
+    "next": "Próximo",
+    "refills": "repostajes",
+    "noFuelData": "Sin combustible",
+    "noExpenseData": "Sin gastos"
+  },
     "tour": {
     "welcomeTitle": "¿Hacer un recorrido rápido?",
     "welcomeDesc": "Te guiaremos para añadir tu primer vehículo, documentos, repostajes y gastos. Solo toma un minuto.",

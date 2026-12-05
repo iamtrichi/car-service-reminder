@@ -547,6 +547,28 @@
     "exit": "Exit",
     "cancel": "Cancel"
   },
+  "widget": {
+    "health": "Health",
+    "healthGood": "Good condition",
+    "healthFair": "Maintenance approaching",
+    "healthPoor": "Maintenance overdue",
+    "fuelThisMonth": "Fuel this month",
+    "totalExpenses": "Total expenses",
+    "maintenance": "Maintenance",
+    "other": "Other",
+    "nextService": "Next service",
+    "expenses": "Expenses",
+    "thisMonth": "This month",
+    "addService": "Add Service",
+    "logFuel": "Log Fuel",
+    "expensesAction": "Expenses",
+    "nextReminder": "Next reminder",
+    "last": "Last",
+    "next": "Next",
+    "refills": "refills",
+    "noFuelData": "No fuel logged",
+    "noExpenseData": "No expenses"
+  },
     "tour": {
     "welcomeTitle": "Take a quick tour?",
     "welcomeDesc": "We'll walk you through adding your first vehicle, documents, fuel logs, and expenses. It only takes a minute.",
