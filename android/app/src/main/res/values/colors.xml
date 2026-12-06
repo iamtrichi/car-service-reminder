@@ -18,4 +18,14 @@
     <color name="widget_button_primary">#1761A0</color>
     <color name="widget_on_primary">#FFFFFF</color>
     <color name="widget_progress_track">#E5E7EB</color>
+
+    <!-- Fuel card -->
+    <color name="widget_fuel_card_bg">#FFF7ED</color>
+    <color name="widget_fuel_card_label">#9A3412</color>
+    <color name="widget_fuel_card_accent">#EA580C</color>
+
+    <!-- Expenses card -->
+    <color name="widget_expenses_card_bg">#EFF6FF</color>
+    <color name="widget_expenses_card_label">#1E40AF</color>
+    <color name="widget_expenses_card_accent">#2563EB</color>
 </resources>

@@ -61,7 +61,7 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
         updateWidget(context, appWidgetManager, appWidgetId)
     }
 
-    enum class WidgetSize { SMALL, MEDIUM, LARGE }
+    enum class WidgetSize { SMALL, MEDIUM, LARGE, LARGE_TALL }
 
     companion object {
         private const val TAG = "CarWidget"
@@ -73,6 +73,7 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
         private const val RC_ADD_SERVICE = 1
         private const val RC_LOG_FUEL = 2
         private const val RC_EXPENSES = 3
+        private const val RC_REFRESH = 4
 
         private const val PHOTO_SIZE_PX = 200
 
@@ -93,6 +94,7 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
                 WidgetSize.SMALL -> R.layout.widget_car_service_small
                 WidgetSize.MEDIUM -> R.layout.widget_car_service_medium
                 WidgetSize.LARGE -> R.layout.widget_car_service_large
+                WidgetSize.LARGE_TALL -> R.layout.widget_car_service_large_tall
             }
             val views = RemoteViews(context.packageName, layoutRes)
             views.setOnClickPendingIntent(R.id.widget_root, dashboardIntent(context))
@@ -105,24 +107,35 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.widget_empty, View.GONE)
                 val labels = summary.optJSONObject("labels") ?: JSONObject()
                 renderHeader(context, views, summary, labels, size)
+                bindRefreshFooter(context, views, summary, labels)
                 when (size) {
                     WidgetSize.SMALL -> renderSmall(context, views, summary, labels)
                     WidgetSize.MEDIUM -> renderMedium(context, views, summary, labels)
-                    WidgetSize.LARGE -> renderLarge(context, views, summary, labels)
+                    WidgetSize.LARGE -> renderLarge(context, views, summary, labels, withIcons = false)
+                    WidgetSize.LARGE_TALL -> renderLarge(context, views, summary, labels, withIcons = true)
                 }
             }
 
             manager.updateAppWidget(appWidgetId, views)
         }
 
+        // Width (dp) below which the 2-column compact layout is used.
+        private const val SMALL_MAX_WIDTH_DP = 200
+        // Height (dp) below which the 2-row layout is used (3 rows report ~208dp).
+        private const val MEDIUM_MAX_HEIGHT_DP = 180
+        // Height (dp) at/above which the tall (4-row) layout with icon buttons is used.
+        private const val LARGE_TALL_MIN_HEIGHT_DP = 245
+
         private fun resolveSize(manager: AppWidgetManager, appWidgetId: Int): WidgetSize {
             val options = manager.getAppWidgetOptions(appWidgetId)
             val minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
             val minHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
+            Log.d(TAG, "widget $appWidgetId options: ${minWidth}x${minHeight}dp")
             if (minWidth <= 0 && minHeight <= 0) return WidgetSize.MEDIUM
             return when {
-                minWidth in 1..179 -> WidgetSize.SMALL
-                minHeight in 1..179 -> WidgetSize.MEDIUM
+                minWidth in 1 until SMALL_MAX_WIDTH_DP -> WidgetSize.SMALL
+                minHeight in 1..MEDIUM_MAX_HEIGHT_DP -> WidgetSize.MEDIUM
+                minHeight >= LARGE_TALL_MIN_HEIGHT_DP -> WidgetSize.LARGE_TALL
                 else -> WidgetSize.LARGE
             }
         }
@@ -138,6 +151,21 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
             return PendingIntent.getActivity(
                 context,
                 RC_ROOT,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        }
+
+        private fun refreshIntent(context: Context): PendingIntent {
+            // Opens the app; the foreground publish (appStateChange / !loading) recomputes.
+            val intent = Intent(context, MainActivity::class.java).apply {
+                action = Intent.ACTION_MAIN
+                addCategory(Intent.CATEGORY_LAUNCHER)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+            return PendingIntent.getActivity(
+                context,
+                RC_REFRESH,
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
@@ -199,6 +227,44 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
 
         private fun lbl(labels: JSONObject, key: String): String = labels.optString(key, "")
 
+        /** Fills the "Last refreshed …" footer and wires the Refresh tap. */
+        private fun bindRefreshFooter(
+            context: Context,
+            views: RemoteViews,
+            summary: JSONObject,
+            labels: JSONObject
+        ) {
+            val publishedAt = summary.optLong("publishedAtMs", 0L)
+            val diffMin = if (publishedAt > 0L) {
+                ((System.currentTimeMillis() - publishedAt) / 60000L).coerceAtLeast(0L)
+            } else {
+                -1L
+            }
+            val text = when {
+                publishedAt <= 0L -> ""
+                diffMin < 1L -> lbl(labels, "lastRefreshedJustNow")
+                diffMin < 60L -> lbl(labels, "lastRefreshedMinutes")
+                    .replace("{{n}}", diffMin.toString())
+                else -> lbl(labels, "lastRefreshedHours")
+                    .replace("{{n}}", (diffMin / 60L).toString())
+            }
+            views.setTextViewText(R.id.widget_last_refreshed, text)
+            views.setTextViewText(
+                R.id.widget_refresh,
+                lbl(labels, "refresh").ifBlank { "Refresh" }
+            )
+            views.setOnClickPendingIntent(R.id.widget_refresh, refreshIntent(context))
+
+            val stale = publishedAt > 0L && diffMin >= 600L
+            views.setTextColor(
+                R.id.widget_last_refreshed,
+                context.getColor(
+                    if (stale) R.color.widget_status_warning
+                    else R.color.widget_text_secondary
+                )
+            )
+        }
+
         // ---- Header (shared by all sizes) --------------------------------
 
         private fun renderHeader(
@@ -244,7 +310,7 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_health_caption, lbl(labels, "health"))
             views.setViewVisibility(
                 R.id.widget_health_caption,
-                if (size == WidgetSize.SMALL) View.GONE else View.VISIBLE
+                if (size == WidgetSize.LARGE || size == WidgetSize.LARGE_TALL) View.VISIBLE else View.GONE
             )
 
             // Vehicle photo (cached) or fallback icon
@@ -263,6 +329,42 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
 
         // ---- Size-specific bodies ----------------------------------------
 
+        private fun statusDotRes(status: String): Int = when (status) {
+            "overdue" -> R.drawable.widget_status_overdue
+            "warning" -> R.drawable.widget_status_warning
+            else -> R.drawable.widget_status_ok
+        }
+
+        /** Binds the "next service" card shared by the small and medium layouts. */
+        private fun bindNextService(
+            views: RemoteViews,
+            first: JSONObject?,
+            fallbackTitle: String,
+            titleId: Int,
+            remainingId: Int,
+            dotId: Int,
+            progressId: Int
+        ) {
+            if (first != null) {
+                views.setTextViewText(titleId, first.optString("title", ""))
+                views.setTextViewText(remainingId, first.optString("remainingText", ""))
+                views.setInt(dotId, "setImageResource", statusDotRes(first.optString("status", "ok")))
+                views.setViewVisibility(dotId, View.VISIBLE)
+                val percent = first.optInt("percentRemaining", -1)
+                if (percent in 0..100) {
+                    views.setProgressBar(progressId, 100, percent, false)
+                    views.setViewVisibility(progressId, View.VISIBLE)
+                } else {
+                    views.setViewVisibility(progressId, View.GONE)
+                }
+            } else {
+                views.setTextViewText(titleId, fallbackTitle)
+                views.setTextViewText(remainingId, "")
+                views.setViewVisibility(dotId, View.GONE)
+                views.setViewVisibility(progressId, View.GONE)
+            }
+        }
+
         private fun renderSmall(
             context: Context,
             views: RemoteViews,
@@ -270,14 +372,15 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
             labels: JSONObject
         ) {
             val items = summary.optJSONArray("maintenance")
-            val first = items?.optJSONObject(0)
-            if (first != null) {
-                views.setTextViewText(R.id.widget_next_title, first.optString("title", ""))
-                views.setTextViewText(R.id.widget_next_remaining, first.optString("remainingText", ""))
-            } else {
-                views.setTextViewText(R.id.widget_next_title, summary.optString("reminderLine", ""))
-                views.setTextViewText(R.id.widget_next_remaining, "")
-            }
+            bindNextService(
+                views,
+                items?.optJSONObject(0),
+                summary.optString("reminderLine", ""),
+                R.id.widget_next_title,
+                R.id.widget_next_remaining,
+                R.id.widget_next_dot,
+                R.id.widget_next_progress
+            )
 
             views.setTextViewText(R.id.widget_fuel_label, lbl(labels, "fuelThisMonth"))
             views.setTextViewText(R.id.widget_fuel_value, summary.optString("fuelMonthText", ""))
@@ -294,15 +397,16 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
             labels: JSONObject
         ) {
             val items = summary.optJSONArray("maintenance")
-            val first = items?.optJSONObject(0)
             views.setTextViewText(R.id.widget_next_label, lbl(labels, "nextService"))
-            if (first != null) {
-                views.setTextViewText(R.id.widget_next_value, first.optString("title", ""))
-                views.setTextViewText(R.id.widget_next_remaining, first.optString("remainingText", ""))
-            } else {
-                views.setTextViewText(R.id.widget_next_value, summary.optString("reminderLine", ""))
-                views.setTextViewText(R.id.widget_next_remaining, "")
-            }
+            bindNextService(
+                views,
+                items?.optJSONObject(0),
+                summary.optString("reminderLine", ""),
+                R.id.widget_next_value,
+                R.id.widget_next_remaining,
+                R.id.widget_next_dot,
+                R.id.widget_next_progress
+            )
 
             views.setTextViewText(R.id.widget_fuel_label, lbl(labels, "fuelThisMonth"))
             views.setTextViewText(R.id.widget_fuel_value, summary.optString("fuelMonthText", ""))
@@ -310,13 +414,21 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_expenses_value, summary.optString("expensesMonthText", ""))
 
             bindActions(context, views, summary.optString("vehicleId", ""))
+            bindActionButtons(
+                context,
+                views,
+                labels,
+                summary.optString("vehicleId", ""),
+                withIcons = false
+            )
         }
 
         private fun renderLarge(
             context: Context,
             views: RemoteViews,
             summary: JSONObject,
-            labels: JSONObject
+            labels: JSONObject,
+            withIcons: Boolean
         ) {
             val items = summary.optJSONArray("maintenance")
             if (items == null || items.length() == 0) {
@@ -364,28 +476,51 @@ class CarServiceWidgetProvider : AppWidgetProvider() {
                 "${lbl(labels, "other")}: ${summary.optString("otherExpensesText", "")}"
             )
 
-            // Actions
-            val vehicleId = summary.optString("vehicleId", "")
-            views.setTextViewText(R.id.widget_add_service, lbl(labels, "addService"))
-            views.setTextViewText(R.id.widget_log_fuel, lbl(labels, "logFuel"))
-            views.setTextViewText(R.id.widget_expenses_action, lbl(labels, "expensesAction"))
-            if (vehicleId.isNotBlank()) {
-                views.setOnClickPendingIntent(
-                    R.id.widget_add_service,
-                    deepLinkIntent(context, vehicleId, "intervals", RC_ADD_SERVICE)
-                )
-                views.setOnClickPendingIntent(
-                    R.id.widget_log_fuel,
-                    deepLinkIntent(context, vehicleId, "fuel", RC_LOG_FUEL)
-                )
-                views.setOnClickPendingIntent(
-                    R.id.widget_expenses_action,
-                    deepLinkIntent(context, vehicleId, "expenses", RC_EXPENSES)
-                )
-                views.setViewVisibility(R.id.widget_actions_row, View.VISIBLE)
+            // Actions (tall layout renders the label next to an icon)
+            bindActionButtons(
+                context,
+                views,
+                labels,
+                summary.optString("vehicleId", ""),
+                withIcons
+            )
+        }
+
+        /** Binds the three quick-action buttons (text labels, or icon+label in the tall layout). */
+        private fun bindActionButtons(
+            context: Context,
+            views: RemoteViews,
+            labels: JSONObject,
+            vehicleId: String,
+            withIcons: Boolean
+        ) {
+            if (withIcons) {
+                views.setTextViewText(R.id.widget_add_service_label, lbl(labels, "addService"))
+                views.setTextViewText(R.id.widget_log_fuel_label, lbl(labels, "logFuel"))
+                views.setTextViewText(R.id.widget_expenses_action_label, lbl(labels, "expensesAction"))
             } else {
-                views.setViewVisibility(R.id.widget_actions_row, View.GONE)
+                views.setTextViewText(R.id.widget_add_service, lbl(labels, "addService"))
+                views.setTextViewText(R.id.widget_log_fuel, lbl(labels, "logFuel"))
+                views.setTextViewText(R.id.widget_expenses_action, lbl(labels, "expensesAction"))
             }
+
+            if (vehicleId.isBlank()) {
+                views.setViewVisibility(R.id.widget_actions_row, View.GONE)
+                return
+            }
+            views.setOnClickPendingIntent(
+                R.id.widget_add_service,
+                deepLinkIntent(context, vehicleId, "intervals", RC_ADD_SERVICE)
+            )
+            views.setOnClickPendingIntent(
+                R.id.widget_log_fuel,
+                deepLinkIntent(context, vehicleId, "fuel", RC_LOG_FUEL)
+            )
+            views.setOnClickPendingIntent(
+                R.id.widget_expenses_action,
+                deepLinkIntent(context, vehicleId, "expenses", RC_EXPENSES)
+            )
+            views.setViewVisibility(R.id.widget_actions_row, View.VISIBLE)
         }
 
         private fun bindMaintenanceItem(views: RemoteViews, item: JSONObject?, index: Int) {

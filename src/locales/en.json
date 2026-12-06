@@ -567,7 +567,11 @@
     "next": "Next",
     "refills": "refills",
     "noFuelData": "No fuel logged",
-    "noExpenseData": "No expenses"
+    "noExpenseData": "No expenses",
+    "lastRefreshedJustNow": "Last refreshed just now",
+    "lastRefreshedMinutes": "Last refreshed {{n}} min ago",
+    "lastRefreshedHours": "Last refreshed {{n}} h ago",
+    "refresh": "Refresh"
   },
     "tour": {
     "welcomeTitle": "Take a quick tour?",

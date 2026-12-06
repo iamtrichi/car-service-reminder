@@ -565,7 +565,11 @@
     "next": "القادم",
     "refills": "تعبئات",
     "noFuelData": "لا يوجد وقود",
-    "noExpenseData": "لا توجد مصاريف"
+    "noExpenseData": "لا توجد مصاريف",
+    "lastRefreshedJustNow": "تم التحديث الآن",
+    "lastRefreshedMinutes": "تم التحديث قبل {{n}} دقيقة",
+    "lastRefreshedHours": "تم التحديث قبل {{n}} ساعة",
+    "refresh": "تحديث"
   },
     "tour": {
     "welcomeTitle": "هل تريد جولة سريعة؟",

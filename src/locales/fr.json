@@ -565,7 +565,11 @@
     "next": "Prochain",
     "refills": "pleins",
     "noFuelData": "Aucun carburant",
-    "noExpenseData": "Aucune dépense"
+    "noExpenseData": "Aucune dépense",
+    "lastRefreshedJustNow": "Actualisé à l'instant",
+    "lastRefreshedMinutes": "Actualisé il y a {{n}} min",
+    "lastRefreshedHours": "Actualisé il y a {{n}} h",
+    "refresh": "Actualiser"
   },
     "tour": {
     "welcomeTitle": "Faire une visite rapide ?",

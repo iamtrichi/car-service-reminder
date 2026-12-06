@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
 import i18n from '../i18n';
 import { Vehicle, ServiceInterval, ServiceRecord, FuelRecord, VehicleDocument } from '../types';
-import { calculateReminderStatus } from './reminderService';
+import { calculateReminderStatus, getUpcomingServiceForecast } from './reminderService';
 import { getDocumentStatus } from './documentService';
 import { getExpenseStats } from './statsService';
 import { formatCurrency } from './currencyService';
@@ -41,6 +41,10 @@ export interface WidgetLabels {
   next: string;
   noFuelData: string;
   noExpenseData: string;
+  lastRefreshedJustNow: string;
+  lastRefreshedMinutes: string;
+  lastRefreshedHours: string;
+  refresh: string;
 }
 
 export interface WidgetSummary {
@@ -61,6 +65,8 @@ export interface WidgetSummary {
   otherExpensesText: string;
   hasFuelData: boolean;
   hasExpenseData: boolean;
+  /** Epoch millis when this summary was computed (used by the native "Last refreshed" footer). */
+  publishedAtMs: number;
   labels: WidgetLabels;
 }
 
@@ -247,6 +253,9 @@ export function buildWidgetSummary(
 
   const primary = vehicles[0];
 
+  const statusRank: Record<WidgetStatus, number> = { overdue: 0, warning: 1, ok: 2 };
+
+  // Health is based on every service and document (unchanged behavior).
   const ranked: RankedItem[] = [];
   for (const interval of intervals) {
     if (interval.vehicleId === primary.id) ranked.push(serviceItem(interval, primary));
@@ -254,13 +263,30 @@ export function buildWidgetSummary(
   for (const document of documents) {
     if (document.vehicleId === primary.id) ranked.push(documentItem(document));
   }
-
-  const statusRank: Record<WidgetStatus, number> = { overdue: 0, warning: 1, ok: 2 };
   ranked.sort(
     (a, b) =>
       statusRank[a.item.status] - statusRank[b.item.status] || a.urgencyRank - b.urgencyRank
   );
-  const next = ranked[0];
+
+  // "Next service" mirrors the Dashboard "Upcoming in 10,000 km" forecast:
+  // overdue services + services due within 10,000 km (time-only ones within 30 days).
+  const primaryIntervals = intervals.filter(i => i.vehicleId === primary.id);
+  const forecast = getUpcomingServiceForecast(primary, primaryIntervals, null);
+  const serviceItems = forecast.map(f => serviceItem(f.interval, primary).item);
+
+  // Expiring/expired documents fill any leftover row after the service forecast.
+  const docAlerts = documents
+    .filter(d => d.vehicleId === primary.id)
+    .map(documentItem)
+    .filter(r => r.item.status !== 'ok')
+    .sort(
+      (a, b) =>
+        statusRank[a.item.status] - statusRank[b.item.status] || a.urgencyRank - b.urgencyRank
+    )
+    .map(r => r.item);
+
+  const maintenance = [...serviceItems, ...docAlerts].slice(0, 2);
+  const leadAlert = serviceItems[0] ?? docAlerts[0] ?? null;
 
   // Overall health (primary vehicle, services + documents):
   // any overdue -> poor, else any due-soon -> fair, else good.
@@ -331,9 +357,9 @@ export function buildWidgetSummary(
     vehicleImageUrl: primary.imageUrl || '',
     health,
     healthText,
-    maintenance: ranked.slice(0, 2).map(r => r.item),
-    reminderLine: next
-      ? `${i18n.t('widget.nextReminder')}: ${next.item.title} · ${statusLabel(next.item.status)}`
+    maintenance,
+    reminderLine: leadAlert
+      ? `${i18n.t('widget.nextReminder')}: ${leadAlert.title} · ${statusLabel(leadAlert.status)}`
       : i18n.t('documents.upToDate'),
     fuelMonthText: hasFuelData ? formatCurrency(expenseStats.fuelSpent) : i18n.t('widget.noFuelData'),
     fuelDetailText,
@@ -343,6 +369,7 @@ export function buildWidgetSummary(
     otherExpensesText: formatCurrency(expenseStats.documentSpent),
     hasFuelData,
     hasExpenseData,
+    publishedAtMs: Date.now(),
     labels: {
       health: i18n.t('widget.health'),
       fuelThisMonth: i18n.t('widget.fuelThisMonth'),
@@ -360,6 +387,10 @@ export function buildWidgetSummary(
       next: i18n.t('widget.next'),
       noFuelData: i18n.t('widget.noFuelData'),
       noExpenseData: i18n.t('widget.noExpenseData'),
+      lastRefreshedJustNow: i18n.t('widget.lastRefreshedJustNow'),
+      lastRefreshedMinutes: i18n.t('widget.lastRefreshedMinutes'),
+      lastRefreshedHours: i18n.t('widget.lastRefreshedHours'),
+      refresh: i18n.t('widget.refresh'),
     },
   };
 }
