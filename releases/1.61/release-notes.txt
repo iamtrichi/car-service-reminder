@@ -1,0 +1,161 @@
+<en-US>
+Home screen widgets are here.
+- Add a resizable widget to see your vehicle at a glance
+- Check the next service, overall health and current mileage
+- View this month's fuel and expense totals
+- Tap through to add a service, log fuel or open expenses
+- Follows your light or dark home screen theme
+</en-US>
+
+<ar>
+أدوات الشاشة الرئيسية أصبحت متاحة الآن.
+- أضف أداة قابلة لتغيير الحجم لترى سيارتك بلمحة سريعة
+- تابع أقرب موعد صيانة والحالة العامة والمسافة المقطوعة
+- اطّلع على إجمالي استهلاك الوقود والمصاريف لهذا الشهر
+- انتقل مباشرة لإضافة صيانة أو تسجيل وقود أو فتح المصاريف
+- يتكيف مع المظهر الفاتح والداكن للشاشة الرئيسية
+</ar>
+
+<da-DK>
+Hjemmeskærmswidgets er her.
+- Tilføj en widget, du kan ændre størrelsen på, og se din bil med ét blik
+- Følg den næste service, den samlede tilstand og kilometertallet
+- Se denne måneds brændstof- og udgiftstal
+- Gå direkte til at tilføje service, logge brændstof eller åbne udgifter
+- Fungerer med lyse og mørke hjemmeskærmsmotiver
+</da-DK>
+
+<de-DE>
+Widgets für den Startbildschirm sind da.
+- Füge ein größenveränderbares Widget hinzu und sieh dein Fahrzeug auf einen Blick
+- Behalte den nächsten Service, den Gesamtzustand und den Kilometerstand im Blick
+- Sieh dir die Kraftstoff- und Ausgabenwerte dieses Monats an
+- Springe direkt zum Service hinzufügen, Tanken erfassen oder zu den Ausgaben
+- Passt sich hellen und dunklen Startbildschirm-Designs an
+</de-DE>
+
+<es-419>
+Ya están disponibles los widgets de pantalla de inicio.
+- Añade un widget redimensionable para ver tu vehículo de un vistazo
+- Consulta el próximo servicio, el estado general y el kilometraje
+- Revisa los totales de combustible y gastos de este mes
+- Accede directamente a añadir un servicio, registrar combustible o abrir gastos
+- Se adapta a los temas claro y oscuro de la pantalla de inicio
+</es-419>
+
+<es-ES>
+Ya están disponibles los widgets de pantalla de inicio.
+- Añade un widget redimensionable para ver tu vehículo de un vistazo
+- Consulta el próximo servicio, el estado general y el kilometraje
+- Revisa los totales de combustible y gastos de este mes
+- Accede directamente a añadir un servicio, registrar combustible o abrir gastos
+- Se adapta a los temas claro y oscuro de la pantalla de inicio
+</es-ES>
+
+<fa>
+ویجتهای صفحه اصلی از راه رسیدند.
+- یک ویجت قابل تغییر اندازه اضافه کنید و خودرو را در یک نگاه ببینید
+- سرویس بعدی، وضعیت کلی و کارکرد خودرو را دنبال کنید
+- مجموع سوخت و هزینههای این ماه را ببینید
+- مستقیم به افزودن سرویس، ثبت سوخت یا باز کردن هزینهها بروید
+- با پوسته روشن و تیره صفحه اصلی هماهنگ میشود
+</fa>
+
+<fr-FR>
+Les widgets d'écran d'accueil sont arrivés.
+- Ajoutez un widget redimensionnable pour voir votre véhicule en un coup d'œil
+- Suivez le prochain entretien, l'état général et le kilométrage
+- Consultez les totaux de carburant et de dépenses du mois
+- Accédez directement à l'ajout d'un entretien, à la saisie de carburant ou aux dépenses
+- S'adapte aux thèmes clair et sombre de l'écran d'accueil
+</fr-FR>
+
+<hi-IN>
+होम स्क्रीन विजेट अब उपलब्ध हैं।
+- आकार बदलने योग्य विजेट जोड़ें और अपनी गाड़ी को एक नज़र में देखें
+- अगली सर्विस, कुल स्थिति और ओडोमीटर पर नज़र रखें
+- इस महीने का ईंधन और खर्च का कुल योग देखें
+- सीधे सर्विस जोड़ने, ईंधन दर्ज करने या खर्च खोलने पर जाएँ
+- होम स्क्रीन की लाइट और डार्क थीम के साथ काम करता है
+</hi-IN>
+
+<id>
+Widget layar utama sudah hadir.
+- Tambahkan widget yang bisa diubah ukurannya untuk melihat kendaraan Anda sekilas
+- Pantau servis berikutnya, kondisi keseluruhan, dan odometer
+- Lihat total bahan bakar dan pengeluaran bulan ini
+- Langsung menuju tambah servis, catat bahan bakar, atau buka pengeluaran
+- Menyesuaikan tema layar utama terang dan gelap
+</id>
+
+<it-IT>
+I widget per la schermata Home sono arrivati.
+- Aggiungi un widget ridimensionabile per vedere il veicolo a colpo d'occhio
+- Tieni sotto controllo il prossimo tagliando, lo stato generale e il chilometraggio
+- Consulta i totali di carburante e spese del mese
+- Vai subito ad aggiungere un tagliando, registrare carburante o aprire le spese
+- Si adatta ai temi chiaro e scuro della schermata Home
+</it-IT>
+
+<ja-JP>
+ホーム画面ウィジェットが登場しました。
+- サイズを変更できるウィジェットを追加して、車の状態をひと目で確認できます
+- 次回のサービス、全体的な健康状態、現在の走行距離をまとめてチェックできます
+- 今月の燃料費と支出の合計、メンテナンス費用とその他の費用の内訳を表示します
+- サービス追加、給油の記録、支出画面へワンタップで直接移動できるショートカット付きです
+- ホーム画面のライトテーマとダークテーマに合わせて、表示が自動的に切り替わります
+</ja-JP>
+
+<ko-KR>
+홈 화면 위젯이 추가되었습니다.
+- 크기를 조절할 수 있는 위젯으로 내 차량 상태를 한눈에 확인할 수 있습니다
+- 다음 서비스, 전체 건강 상태, 현재 주행거리를 한 화면에서 확인하세요
+- 이번 달 연료비와 지출 합계, 정비 비용과 기타 비용의 내역을 보여줍니다
+- 서비스 추가, 연료 기록, 지출 화면으로 바로 이동할 수 있는 단축 버튼이 있습니다
+- 홈 화면의 라이트 테마와 다크 테마에 맞춰 표시가 자동으로 전환됩니다
+</ko-KR>
+
+<nl-NL>
+Startschermwidgets zijn er.
+- Voeg een schaalbare widget toe en zie je voertuig in één oogopslag
+- Volg de volgende service, de algehele staat en de kilometerstand
+- Bekijk de brandstof- en uitgaventotalen van deze maand
+- Ga direct naar service toevoegen, brandstof loggen of uitgaven openen
+- Past zich aan lichte en donkere startschermthema's aan
+</nl-NL>
+
+<ru-RU>
+Виджеты главного экрана уже здесь.
+- Добавьте виджет с изменяемым размером и смотрите на автомобиль одним взглядом
+- Следите за ближайшим обслуживанием, общим состоянием и пробегом
+- Смотрите расходы на топливо и общие траты за этот месяц
+- Переходите сразу к добавлению обслуживания, заправке или расходам
+- Подстраивается под светлую и тёмную тему главного экрана
+</ru-RU>
+
+<sv-SE>
+Startskärmswidgetar är här.
+- Lägg till en storleksändringsbar widget och se din bil i ett ögonkast
+- Håll koll på nästa service, allmänt skick och mätarställning
+- Se månadens bränsle- och utgiftssummor
+- Gå direkt till att lägga till service, logga bränsle eller öppna utgifter
+- Anpassar sig efter ljusa och mörka startskärmsteman
+</sv-SE>
+
+<tr-TR>
+Ana ekran widget'ları geldi.
+- Yeniden boyutlandırılabilir bir widget ekleyin ve aracınızı bir bakışta görün
+- Sıradaki servisi, genel durumu ve kilometreyi takip edin
+- Bu ayın yakıt ve harcama toplamlarını görün
+- Doğrudan servis ekleme, yakıt kaydetme veya harcamalara gidin
+- Açık ve koyu ana ekran temalarına uyum sağlar
+</tr-TR>
+
+<zh-CN>
+主屏幕小组件现已推出，无需打开应用即可查看车辆信息。
+- 添加可调整大小的小组件，一眼查看车辆名称、车型和当前里程
+- 查看下次保养、整体健康状况以及距离下次保养的剩余里程
+- 显示本月的燃油费用和支出总计，以及保养与其他费用的明细
+- 提供快捷按钮，可直接前往添加保养、记录燃油或打开支出页面
+- 自动适配主屏幕的浅色和深色主题，显示效果始终清晰易读
+</zh-CN>
