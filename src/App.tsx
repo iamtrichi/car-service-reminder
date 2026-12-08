@@ -27,7 +27,7 @@ import './theme/variables.css';
 
 import i18n from './i18n';
 import { useVehicleStore } from './store/vehicleStore';
-import { preloadAllMakes } from './services/serviceConfigService';
+import { preloadAllMakes, getMakeImageUrl } from './services/serviceConfigService';
 import { initPreferencesCache } from './services/preferencesService';
 import { getString, setItem } from './services/preferencesService';
 import { buildWidgetSummary, publishWidgetSummary } from './services/widgetService';
@@ -228,15 +228,26 @@ const AppContent: React.FC<{ onFirstLaunchPrompt: () => void }> = ({ onFirstLaun
 /** Publish the home-screen widget from the current store snapshot. */
 const publishCurrentWidget = () => {
   const state = useVehicleStore.getState();
-  publishWidgetSummary(
-    buildWidgetSummary(
-      state.vehicles,
-      state.serviceIntervals,
-      state.vehicleDocuments,
-      state.serviceRecords,
-      state.fuelRecords
+  const primary = state.vehicles[0];
+  if (!primary) {
+    publishWidgetSummary(null).catch(() => {});
+    return;
+  }
+  getMakeImageUrl(primary.make)
+    .catch(() => '')
+    .then(brandLogoPath =>
+      publishWidgetSummary(
+        buildWidgetSummary(
+          state.vehicles,
+          state.serviceIntervals,
+          state.vehicleDocuments,
+          state.serviceRecords,
+          state.fuelRecords,
+          brandLogoPath
+        )
+      )
     )
-  ).catch(() => {});
+    .catch(() => {});
 };
 
 const App: React.FC = () => {

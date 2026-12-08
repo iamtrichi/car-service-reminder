@@ -44,15 +44,111 @@
         </provider>
 
         <receiver
-            android:name=".CarServiceWidgetProvider"
+            android:name=".CarServiceCompactWidgetProvider"
             android:exported="false"
-            android:label="@string/widget_label">
+            android:label="@string/widget_compact_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_car_service_info" />
+                android:resource="@xml/widget_car_service_compact_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CarServiceMediumWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_medium_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_car_service_medium_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CarServiceLargeWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_large_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_car_service_large_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CarServiceTallWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_tall_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_car_service_tall_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CarLogoWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_logo_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_car_logo_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CarModelMileageWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_model_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_car_model_mileage_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CarOverviewWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_overview_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_car_overview_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CarFuelConsumptionWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_fuel_consumption_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_car_fuel_consumption_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CarExpensesMonthWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_expenses_month_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_car_expenses_month_info" />
         </receiver>
     </application>
 

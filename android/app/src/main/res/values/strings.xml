@@ -4,8 +4,14 @@
     <string name="title_activity_main">Car Service Reminder</string>
     <string name="package_name">com.carservice.reminder</string>
     <string name="custom_url_scheme">com.carservice.reminder</string>
-    <string name="widget_label">Car Service Reminder</string>
-    <string name="widget_description">Shows your vehicle, its most urgent service, overall health, this month\'s expenses, and quick actions to add a service or log fuel.</string>
+    <string name="widget_compact_label">Car Service – Compact</string>
+    <string name="widget_compact_description">Compact dashboard with your vehicle, next service, this month\'s fuel and expenses.</string>
+    <string name="widget_medium_label">Car Service – Medium</string>
+    <string name="widget_medium_description">Wide dashboard with your vehicle, next service, this month\'s fuel and expenses, and quick actions.</string>
+    <string name="widget_large_label">Car Service – Large</string>
+    <string name="widget_large_description">Square dashboard with your vehicle, next service, fuel, expenses, and quick actions.</string>
+    <string name="widget_tall_label">Car Service – Tall</string>
+    <string name="widget_tall_description">Tall dashboard with your vehicle, next service, fuel, expenses, and icon quick actions.</string>
     <string name="widget_no_vehicle">No vehicles yet</string>
     <string name="widget_no_updates">All up to date</string>
     <string name="widget_open_app">Open the app to add a vehicle</string>
@@ -17,4 +23,14 @@
     <string name="widget_monthly">This month</string>
     <string name="widget_add_service">+ Add Service</string>
     <string name="widget_log_fuel">Log fuel</string>
+    <string name="widget_logo_label">Car health</string>
+    <string name="widget_logo_description">Shows your car brand logo inside a ring colored by its overall health.</string>
+    <string name="widget_model_label">Model &amp; mileage</string>
+    <string name="widget_model_description">Shows your car\'s make, model and current mileage.</string>
+    <string name="widget_overview_label">Car overview</string>
+    <string name="widget_overview_description">Shows your car brand logo, make and model, mileage and this month\'s expenses.</string>
+    <string name="widget_fuel_consumption_label">Fuel consumption</string>
+    <string name="widget_fuel_consumption_description">Shows your car\'s average fuel consumption.</string>
+    <string name="widget_expenses_month_label">Monthly expenses</string>
+    <string name="widget_expenses_month_description">Shows your car\'s total expenses for the current month.</string>
 </resources>

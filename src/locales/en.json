@@ -549,6 +549,7 @@
   },
   "widget": {
     "health": "Health",
+    "mileage": "Mileage",
     "healthGood": "Good condition",
     "healthFair": "Maintenance approaching",
     "healthPoor": "Maintenance overdue",
@@ -558,6 +559,7 @@
     "other": "Other",
     "nextService": "Next service",
     "expenses": "Expenses",
+    "fuelConsumption": "Consumption",
     "thisMonth": "This month",
     "addService": "Add Service",
     "logFuel": "Log Fuel",

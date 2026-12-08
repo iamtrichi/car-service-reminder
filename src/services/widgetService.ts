@@ -26,12 +26,14 @@ export interface WidgetMaintenanceItem {
 
 export interface WidgetLabels {
   health: string;
+  mileage: string;
   fuelThisMonth: string;
   totalExpenses: string;
   maintenance: string;
   other: string;
   nextService: string;
   expenses: string;
+  fuelConsumption: string;
   thisMonth: string;
   addService: string;
   logFuel: string;
@@ -51,6 +53,9 @@ export interface WidgetSummary {
   vehicleId: string;
   carName: string;
   carModel: string;
+  brandName: string;
+  modelName: string;
+  brandLogoPath: string;
   odometerText: string;
   vehicleImageUrl: string;
   health: WidgetHealth;
@@ -247,8 +252,9 @@ export function buildWidgetSummary(
   intervals: ServiceInterval[],
   documents: VehicleDocument[],
   serviceRecords: ServiceRecord[],
-  fuelRecords: FuelRecord[]
-): WidgetSummary | null {
+  fuelRecords: FuelRecord[],
+  brandLogoPath = ''
+  ): WidgetSummary | null {
   if (vehicles.length === 0) return null;
 
   const primary = vehicles[0];
@@ -353,6 +359,9 @@ export function buildWidgetSummary(
     vehicleId: primary.id,
     carName,
     carModel,
+    brandName: primary.make || '',
+    modelName: primary.model || '',
+    brandLogoPath,
     odometerText: `${locNum(primary.currentMileage ?? 0)} km`,
     vehicleImageUrl: primary.imageUrl || '',
     health,
@@ -372,12 +381,14 @@ export function buildWidgetSummary(
     publishedAtMs: Date.now(),
     labels: {
       health: i18n.t('widget.health'),
+      mileage: i18n.t('widget.mileage'),
       fuelThisMonth: i18n.t('widget.fuelThisMonth'),
       totalExpenses: i18n.t('widget.totalExpenses'),
       maintenance: i18n.t('widget.maintenance'),
       other: i18n.t('widget.other'),
       nextService: i18n.t('widget.nextService'),
       expenses: i18n.t('widget.expenses'),
+      fuelConsumption: i18n.t('widget.fuelConsumption'),
       thisMonth: i18n.t('widget.thisMonth'),
       addService: i18n.t('widget.addService'),
       logFuel: i18n.t('widget.logFuel'),

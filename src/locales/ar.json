@@ -547,6 +547,7 @@
   },
   "widget": {
     "health": "الحالة",
+    "mileage": "المسافة المقطوعة",
     "healthGood": "حالة جيدة",
     "healthFair": "الصيانة تقترب",
     "healthPoor": "الصيانة متأخرة",
@@ -556,6 +557,7 @@
     "other": "أخرى",
     "nextService": "الصيانة القادمة",
     "expenses": "المصاريف",
+    "fuelConsumption": "الاستهلاك",
     "thisMonth": "هذا الشهر",
     "addService": "إضافة صيانة",
     "logFuel": "وقود",

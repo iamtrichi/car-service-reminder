@@ -547,6 +547,7 @@
   },
   "widget": {
     "health": "Estado",
+    "mileage": "Quilometragem",
     "healthGood": "Bom estado",
     "healthFair": "Manutenção próxima",
     "healthPoor": "Manutenção atrasada",
@@ -556,6 +557,7 @@
     "other": "Outros",
     "nextService": "Próximo serviço",
     "expenses": "Despesas",
+    "fuelConsumption": "Consumo",
     "thisMonth": "Este mês",
     "addService": "Adicionar serviço",
     "logFuel": "Combustível",

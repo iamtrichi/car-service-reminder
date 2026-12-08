@@ -197,6 +197,13 @@ export async function getModelsForMake(makeName: string): Promise<ModelData[]> {
   return make?.models || [];
 }
 
+/** Get the brand logo path (e.g. "/thumb/renault.png") for a make, or '' if unknown. */
+export async function getMakeImageUrl(makeName: string): Promise<string> {
+  if (!makeName) return '';
+  const data = await loadMakeFile(makeName);
+  return data?.imageUrl || '';
+}
+
 /** Get engine variants for a specific model within a make */
 export async function getEngineVariantsForModel(makeName: string, modelName: string): Promise<EngineVariant[]> {
   const models = await getModelsForMake(makeName);
