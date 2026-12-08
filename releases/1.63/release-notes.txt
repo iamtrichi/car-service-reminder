@@ -1,0 +1,161 @@
+<en-US>
+More widgets for your home screen.
+- Pick the size that fits: Compact, Medium, Large or Tall
+- New small widgets: 1x1 vehicle health, 2x1 model and mileage, 2x2 overview
+- Two new 1x1 widgets: fuel consumption and this month's expenses
+- Resize the Tall widget without losing any details
+- Quick shortcuts to add a service, log fuel or open expenses
+</en-US>
+
+<ar>
+المزيد من أدوات الشاشة الرئيسية.
+- اختر الحجم المناسب: مدمج، متوسط، كبير أو طويل
+- أدوات صغيرة جديدة: صحة السيارة 1x1، والطراز والمسافة 2x1، ونظرة عامة 2x2
+- أداتان جديدتان 1x1: استهلاك الوقود ومصاريف هذا الشهر
+- غيّر حجم الأداة الطويلة دون فقدان أي تفاصيل
+- اختصارات سريعة لإضافة صيانة أو تسجيل وقود أو فتح المصاريف
+</ar>
+
+<da-DK>
+Flere widgets til startskærmen.
+- Vælg den størrelse, der passer: Kompakt, Mellem, Stor eller Høj
+- Nye små widgets: 1x1 bilens tilstand, 2x1 model og kilometertal, 2x2 overblik
+- To nye 1x1-widgets: brændstofforbrug og denne måneds udgifter
+- Ændr størrelsen på den høje widget uden at miste detaljer
+- Hurtige genveje til at tilføje service, logge brændstof eller åbne udgifter
+</da-DK>
+
+<de-DE>
+Mehr Widgets für deinen Startbildschirm.
+- Wähle die passende Größe: Kompakt, Mittel, Groß oder Hoch
+- Neue kleine Widgets: 1x1 Fahrzeugzustand, 2x1 Modell und Kilometerstand, 2x2 Übersicht
+- Zwei neue 1x1-Widgets: Kraftstoffverbrauch und Ausgaben dieses Monats
+- Ändere die Größe des hohen Widgets, ohne Details zu verlieren
+- Schnellzugriffe zum Hinzufügen von Service, Tanken erfassen oder Öffnen der Ausgaben
+</de-DE>
+
+<es-419>
+Más widgets para tu pantalla de inicio.
+- Elige el tamaño que mejor se adapte: Compacto, Mediano, Grande o Alto
+- Nuevos widgets pequeños: 1x1 estado del vehículo, 2x1 modelo y kilometraje, 2x2 resumen
+- Dos nuevos widgets 1x1: consumo de combustible y gastos de este mes
+- Cambia el tamaño del widget Alto sin perder ningún detalle
+- Accesos rápidos para añadir un servicio, registrar combustible o abrir gastos
+</es-419>
+
+<es-ES>
+Más widgets para tu pantalla de inicio.
+- Elige el tamaño que mejor se adapte: Compacto, Mediano, Grande o Alto
+- Nuevos widgets pequeños: 1x1 estado del vehículo, 2x1 modelo y kilometraje, 2x2 resumen
+- Dos nuevos widgets 1x1: consumo de combustible y gastos de este mes
+- Cambia el tamaño del widget Alto sin perder ningún detalle
+- Accesos rápidos para añadir un servicio, registrar combustible o abrir gastos
+</es-ES>
+
+<fa>
+ویجت‌های بیشتری برای صفحه اصلی.
+- اندازه‌ای را که مناسب است انتخاب کنید: جمع‌وجور، متوسط، بزرگ یا بلند
+- ویجت‌های کوچک جدید: 1x1 وضعیت خودرو، 2x1 مدل و کارکرد، 2x2 نمای کلی
+- دو ویجت 1x1 جدید: مصرف سوخت و هزینه‌های این ماه
+- اندازه ویجت بلند را بدون از دست دادن جزئیات تغییر دهید
+- میانبرهای سریع برای افزودن سرویس، ثبت سوخت یا باز کردن هزینه‌ها
+</fa>
+
+<fr-FR>
+Plus de widgets pour votre écran d'accueil.
+- Choisissez la taille qui vous convient : Compact, Moyen, Grand ou Haut
+- Nouveaux petits widgets : 1x1 état du véhicule, 2x1 modèle et kilométrage, 2x2 aperçu
+- Deux nouveaux widgets 1x1 : consommation de carburant et dépenses du mois
+- Redimensionnez le widget Haut sans perdre le moindre détail
+- Accès rapides pour ajouter un entretien, saisir du carburant ou ouvrir les dépenses
+</fr-FR>
+
+<hi-IN>
+होम स्क्रीन के लिए और विजेट।
+- अपने अनुसार आकार चुनें: कॉम्पैक्ट, मीडियम, लार्ज या टॉल
+- नए छोटे विजेट: 1x1 गाड़ी की सेहत, 2x1 मॉडल और माइलेज, 2x2 अवलोकन
+- दो नए 1x1 विजेट: ईंधन खपत और इस महीने का खर्च
+- बिना कोई जानकारी खोए टॉल विजेट का आकार बदलें
+- सर्विस जोड़ने, ईंधन दर्ज करने या खर्च खोलने के लिए तेज़ शॉर्टकट
+</hi-IN>
+
+<id>
+Lebih banyak widget untuk layar utama.
+- Pilih ukuran yang pas: Ringkas, Sedang, Besar, atau Tinggi
+- Widget kecil baru: 1x1 kondisi mobil, 2x1 model dan jarak tempuh, 2x2 ringkasan
+- Dua widget 1x1 baru: konsumsi bahan bakar dan pengeluaran bulan ini
+- Ubah ukuran widget Tinggi tanpa kehilangan detail
+- Pintasan cepat untuk menambah servis, mencatat bahan bakar, atau membuka pengeluaran
+</id>
+
+<it-IT>
+Più widget per la schermata Home.
+- Scegli la dimensione adatta: Compatto, Medio, Grande o Alto
+- Nuovi widget piccoli: 1x1 stato del veicolo, 2x1 modello e chilometraggio, 2x2 panoramica
+- Due nuovi widget 1x1: consumo di carburante e spese del mese
+- Ridimensiona il widget Alto senza perdere alcun dettaglio
+- Scorciatoie rapide per aggiungere un tagliando, registrare carburante o aprire le spese
+</it-IT>
+
+<ja-JP>
+ホーム画面用のウィジェットが増えました。
+- ぴったりのサイズを選択: コンパクト、ミディアム、ラージ、トール
+- 新しい小さなウィジェット: 1x1 車両の状態、2x1 モデルと走行距離、2x2 概要
+- 新しい 1x1 ウィジェット: 燃費と今月の支出
+- トールウィジェットはサイズを変えても詳細をすべて表示
+- サービス追加、給油記録、支出画面へのクイックショートカット
+</ja-JP>
+
+<ko-KR>
+홈 화면용 위젯이 더 많아졌습니다.
+- 알맞은 크기를 선택하세요: 컴팩트, 미디엄, 라지, 톨
+- 새로운 작은 위젯: 1x1 차량 상태, 2x1 모델 및 주행거리, 2x2 개요
+- 새로운 1x1 위젯 두 가지: 연비와 이번 달 지출
+- 톨 위젯은 크기를 조절해도 모든 정보를 유지합니다
+- 서비스 추가, 연료 기록, 지출 화면으로 바로 가는 빠른 단축 버튼
+</ko-KR>
+
+<nl-NL>
+Meer widgets voor je startscherm.
+- Kies de maat die past: Compact, Middel, Groot of Hoog
+- Nieuwe kleine widgets: 1x1 voertuigstatus, 2x1 model en kilometerstand, 2x2 overzicht
+- Twee nieuwe 1x1-widgets: brandstofverbruik en de uitgaven van deze maand
+- Pas de grootte van de Hoge widget aan zonder details te verliezen
+- Snelkoppelingen om een service toe te voegen, brandstof te loggen of uitgaven te openen
+</nl-NL>
+
+<ru-RU>
+Больше виджетов для главного экрана.
+- Выберите подходящий размер: Компактный, Средний, Большой или Высокий
+- Новые маленькие виджеты: 1x1 состояние автомобиля, 2x1 модель и пробег, 2x2 обзор
+- Два новых виджета 1x1: расход топлива и расходы за этот месяц
+- Меняйте размер Высокого виджета без потери деталей
+- Быстрые ярлыки для добавления обслуживания, заправки или открытия расходов
+</ru-RU>
+
+<sv-SE>
+Fler widgetar för startskärmen.
+- Välj den storlek som passar: Kompakt, Mellan, Stor eller Hög
+- Nya små widgetar: 1x1 bilens skick, 2x1 modell och mätarställning, 2x2 översikt
+- Två nya 1x1-widgetar: bränsleförbrukning och månadens utgifter
+- Ändra storlek på den höga widgeten utan att förlora information
+- Snabbgenvägar för att lägga till service, logga bränsle eller öppna utgifter
+</sv-SE>
+
+<tr-TR>
+Ana ekranınız için daha fazla widget.
+- Size uygun boyutu seçin: Kompakt, Orta, Büyük veya Uzun
+- Yeni küçük widget'lar: 1x1 araç durumu, 2x1 model ve kilometre, 2x2 genel bakış
+- İki yeni 1x1 widget: yakıt tüketimi ve bu ayın harcamaları
+- Uzun widget'ı ayrıntı kaybetmeden yeniden boyutlandırın
+- Servis ekleme, yakıt kaydetme veya harcamaları açma için hızlı kısayollar
+</tr-TR>
+
+<zh-CN>
+主屏幕小组件更多了。
+- 选择适合你的尺寸：紧凑、中等、大号或高版
+- 新增小尺寸小组件：1x1 车辆状态、2x1 车型与里程、2x2 概览
+- 两款全新 1x1 小组件：油耗与本月支出
+- 高版小组件调整大小后仍保留全部信息
+- 快捷方式：添加保养、记录燃油或打开支出
+</zh-CN>
