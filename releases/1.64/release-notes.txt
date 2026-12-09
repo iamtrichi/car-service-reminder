@@ -1,0 +1,161 @@
+<en-US>
+Home screen widgets are now easier to find.
+- Add widgets for service, fuel, expenses, mileage and an overview
+- Pick the service layout that fits, from compact to tall
+- See your next service, vehicle health and monthly totals at a glance
+- Widgets follow your light or dark home screen theme
+- Find them on the dashboard, in the menu or in Settings
+</en-US>
+
+<ar>
+أصبحت ودجات الشاشة الرئيسية أسهل في العثور عليها.
+- أضف ودجات للصيانة والوقود والمصروفات والمسافة ونظرة عامة
+- اختر تخطيط الصيانة الذي يناسبك، من المدمج إلى الطويل
+- اطّلع على صيانتك القادمة وحالة سيارتك وإجماليات الشهر بلمحة
+- تتبع الودجات مظهر الشاشة الرئيسية الفاتح أو الداكن
+- اعثر عليها في لوحة التحكم أو القائمة أو الإعدادات
+</ar>
+
+<da-DK>
+Hjemmeskærmswidgets er nu nemmere at finde.
+- Tilføj widgets til service, brændstof, udgifter, kilometertal og overblik
+- Vælg det service-layout, der passer, fra kompakt til højt
+- Se næste service, bilens tilstand og månedens totaler med ét blik
+- Widgets følger dit lyse eller mørke hjemmeskærmstema
+- Find dem på dashboardet, i menuen eller i Indstillinger
+</da-DK>
+
+<de-DE>
+Startbildschirm-Widgets sind jetzt leichter zu finden.
+- Füge Widgets für Service, Kraftstoff, Ausgaben, Kilometerstand und Übersicht hinzu
+- Wähle das passende Service-Layout, von kompakt bis hoch
+- Sieh nächsten Service, Fahrzeugzustand und Monatssummen auf einen Blick
+- Widgets passen sich deinem hellen oder dunklen Startbildschirm-Design an
+- Finde sie im Dashboard, im Menü oder in den Einstellungen
+</de-DE>
+
+<es-419>
+Los widgets de la pantalla de inicio ahora son más fáciles de encontrar.
+- Añade widgets de servicio, combustible, gastos, kilometraje y resumen
+- Elige el diseño de servicio que mejor se adapte, de compacto a alto
+- Consulta el próximo servicio, el estado del vehículo y los totales del mes de un vistazo
+- Los widgets siguen el tema claro u oscuro de tu pantalla de inicio
+- Encuéntralos en el panel, en el menú o en Ajustes
+</es-419>
+
+<es-ES>
+Los widgets de la pantalla de inicio ahora son más fáciles de encontrar.
+- Añade widgets de servicio, combustible, gastos, kilometraje y resumen
+- Elige el diseño de servicio que mejor se adapte, de compacto a alto
+- Consulta el próximo servicio, el estado del vehículo y los totales del mes de un vistazo
+- Los widgets siguen el tema claro u oscuro de tu pantalla de inicio
+- Encuéntralos en el panel, en el menú o en Ajustes
+</es-ES>
+
+<fa>
+ویجت‌های صفحه اصلی اکنون راحت‌تر پیدا می‌شوند.
+- ویجت‌هایی برای سرویس، سوخت، هزینه‌ها، کارکرد و نمای کلی اضافه کنید
+- چیدمان سرویس مناسب را انتخاب کنید، از فشرده تا بلند
+- سرویس بعدی، وضعیت خودرو و مجموع هزینه‌ها و سوخت ماه را در یک نگاه ببینید
+- ویجت‌ها با تم روشن یا تیره صفحه اصلی هماهنگ می‌شوند
+- آن‌ها را در داشبورد، منو یا تنظیمات پیدا کنید
+</fa>
+
+<fr-FR>
+Les widgets d'accueil sont plus faciles à trouver.
+- Ajoutez des widgets pour l'entretien, le carburant, les dépenses, le kilométrage et plus encore
+- Choisissez la disposition d'entretien qui vous convient, du compact au haut
+- Consultez le prochain entretien, l'état du véhicule et les totaux du mois en un coup d'œil
+- Les widgets suivent le thème clair ou sombre de votre écran d'accueil
+- Retrouvez-les sur le tableau de bord, dans le menu ou dans les paramètres
+</fr-FR>
+
+<hi-IN>
+होम स्क्रीन विजेट अब और आसानी से मिल सकते हैं।
+- सर्विस, ईंधन, खर्च, माइलेज और ओवरव्यू के लिए विजेट जोड़ें
+- कॉम्पैक्ट से लंबे तक, अपने लिए सही सर्विस लेआउट चुनें
+- अगली सर्विस, गाड़ी की स्थिति और महीने के ईंधन और खर्च के कुल आँकड़े एक नज़र में देखें
+- विजेट आपकी होम स्क्रीन की लाइट या डार्क थीम के साथ मेल खाते हैं
+- इन्हें डैशबोर्ड, मेन्यू या सेटिंग्स में खोजें
+</hi-IN>
+
+<id>
+Widget layar utama kini lebih mudah ditemukan.
+- Tambahkan widget untuk servis, bahan bakar, pengeluaran, jarak tempuh, dan ringkasan
+- Pilih tata letak servis yang sesuai, dari ringkas hingga tinggi
+- Lihat servis berikutnya, kondisi kendaraan, dan total bulan ini sekilas
+- Widget mengikuti tema layar utama terang atau gelap
+- Temukan di dasbor, menu, atau Pengaturan
+</id>
+
+<it-IT>
+I widget della schermata Home ora sono più facili da trovare.
+- Aggiungi widget per tagliando, carburante, spese, chilometraggio e panoramica
+- Scegli il layout del tagliando adatto, da compatto ad alto
+- Controlla prossimo tagliando, stato del veicolo e totali del mese a colpo d'occhio
+- I widget seguono il tema chiaro o scuro della schermata Home
+- Li trovi nella dashboard, nel menu o nelle Impostazioni
+</it-IT>
+
+<ja-JP>
+ホーム画面のウィジェットがもっと見つけやすくなりました。
+- 整備、燃料、支出、走行距離、概要のウィジェットを追加できます
+- コンパクトから縦長まで、ぴったりの整備ウィジェットのレイアウトを選べます
+- 次回の整備、車両の状態、今月の合計をひと目で確認できます
+- ウィジェットはホーム画面のライトまたはダークテーマに合わせて表示されます
+- ダッシュボード、メニュー、設定から見つけられます
+</ja-JP>
+
+<ko-KR>
+홈 화면 위젯을 더 쉽게 찾을 수 있습니다.
+- 정비, 연료, 지출, 주행거리, 개요 위젯을 추가하세요
+- 컴팩트부터 세로형까지 맞는 정비 레이아웃을 선택하세요
+- 다음 정비, 차량 상태, 이번 달 합계를 한눈에 확인하세요
+- 위젯은 홈 화면의 라이트 또는 다크 테마를 따릅니다
+- 대시보드, 메뉴 또는 설정에서 찾아보세요
+</ko-KR>
+
+<nl-NL>
+Startschermwidgets zijn nu makkelijker te vinden.
+- Voeg widgets toe voor service, brandstof, uitgaven, kilometerstand en overzicht
+- Kies de service-layout die past, van compact tot hoog
+- Bekijk de volgende service, de staat van je auto en de maandtotalen in één oogopslag
+- Widgets volgen het lichte of donkere thema van je startscherm
+- Je vindt ze op het dashboard, in het menu of in Instellingen
+</nl-NL>
+
+<ru-RU>
+Виджеты главного экрана теперь проще найти.
+- Добавляйте виджеты для обслуживания, топлива, расходов, пробега и обзора
+- Выберите подходящий макет обслуживания — от компактного до высокого
+- Смотрите следующее обслуживание, состояние автомобиля и итоги месяца с первого взгляда
+- Виджеты следуют светлой или тёмной теме главного экрана
+- Ищите их на панели управления, в меню или в настройках
+</ru-RU>
+
+<sv-SE>
+Startskärmswidgetar är nu lättare att hitta.
+- Lägg till widgetar för service, bränsle, utgifter, mätarställning och översikt
+- Välj den servicelayout som passar, från kompakt till hög
+- Se nästa service, bilens skick och månadens summor i ett ögonkast
+- Widgetarna följer startskärmens ljusa eller mörka tema
+- Hitta dem på startsidan, i menyn eller i Inställningar
+</sv-SE>
+
+<tr-TR>
+Ana ekran widget'larını bulmak artık daha kolay.
+- Servis, yakıt, harcama, kilometre ve genel bakış widget'ları ekleyin
+- Kompakt, orta, büyük veya uzun servis düzeni seçin
+- Sıradaki servisi, aracın durumunu ve ayın toplamlarını bir bakışta görün
+- Widget'lar ana ekranınızın açık veya koyu temasına uyum sağlar
+- Bunları kontrol panelinde, menüde veya Ayarlar'da bulun
+</tr-TR>
+
+<zh-CN>
+主屏幕小组件现在更容易找到。
+- 添加保养、燃油、支出、里程和概览小组件
+- 从紧凑到高型，选择适合的保养布局
+- 一眼查看下次保养、车辆状态和本月总计
+- 小组件会跟随主屏幕的浅色或深色主题
+- 可在仪表盘、菜单或设置中找到
+</zh-CN>
