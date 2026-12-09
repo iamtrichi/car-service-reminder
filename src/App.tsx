@@ -62,6 +62,9 @@ import Settings from './pages/Settings';
 import Statistics from './pages/Statistics';
 import FuelPage from './pages/FuelPage';
 import DocumentsPage from './pages/DocumentsPage';
+import WidgetsPage from './pages/WidgetsPage';
+import { WidgetSuggestionsProvider } from './components/WidgetSuggestions';
+import { useWidgetStatusStore } from './store/widgetStatusStore';
 import { AdMob } from '@capacitor-community/admob';
 import { useBackButton } from './hooks/useBackButton';
 import { primeCurrencyDetection } from './services/currencyService';
@@ -220,6 +223,7 @@ const AppContent: React.FC<{ onFirstLaunchPrompt: () => void }> = ({ onFirstLaun
         <Route exact path="/privacy-settings" component={PrivacySettings} />
         <Route exact path="/settings" component={Settings} />
         <Route exact path="/statistics" component={Statistics} />
+        <Route exact path="/widgets" component={WidgetsPage} />
       </IonRouterOutlet>
     </IonSplitPane>
   );
@@ -279,6 +283,9 @@ const App: React.FC = () => {
     // Preload make/model data to keep make selections snappy
     preloadAllMakes().catch(() => {});
 
+    // Read which home-screen widgets are installed once on start.
+    void useWidgetStatusStore.getState().refresh();
+
     // Keep the app edge-to-edge but show the native status bar. With
     // insetsHandling:'disable' the app draws under the bar and the WebView's
     // env(safe-area-inset-top) (viewport-fit=cover) pushes the header content
@@ -317,7 +324,11 @@ const App: React.FC = () => {
   // rollovers and any changes made elsewhere are reflected.
   useEffect(() => {
     const subscription = CapacitorApp.addListener('appStateChange', ({ isActive }) => {
-      if (isActive) publishCurrentWidget();
+      if (isActive) {
+        publishCurrentWidget();
+        // The user may have added/removed a widget on the launcher.
+        void useWidgetStatusStore.getState().refresh();
+      }
     });
     return () => {
       subscription.then(s => s.remove());
@@ -477,7 +488,9 @@ const App: React.FC = () => {
         <NotificationContext.Provider value={{ isEnabled: isNotificationEnabled, setIsEnabled: setIsNotificationEnabled }}>
           <WalkthroughContext.Provider value={{ requestShowWalkthrough: handleRequestShowWalkthrough, isTourActive: showWalkthrough, showTourPrompt, acceptTourPrompt: handleAcceptTourPrompt, declineTourPrompt: handleDeclineTourPrompt }}>
             <IonReactRouter>
-              <AppContent onFirstLaunchPrompt={handleFirstLaunchPrompt} />
+              <WidgetSuggestionsProvider>
+                <AppContent onFirstLaunchPrompt={handleFirstLaunchPrompt} />
+              </WidgetSuggestionsProvider>
               <AdLoadingOverlay />
               <PermissionPrompt
                 isOpen={showPermissionPrompt}

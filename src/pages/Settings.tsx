@@ -24,7 +24,7 @@ import {
   IonToggle,
 } from '@ionic/react';
 import { useTranslation } from 'react-i18next';
-import { wallet, shieldCheckmark, notifications, alarm, documentText, construct, search, checkmark, chevronForward, play } from 'ionicons/icons';
+import { wallet, shieldCheckmark, notifications, alarm, documentText, construct, search, checkmark, chevronForward, play, apps } from 'ionicons/icons';
 import {
   getCurrency,
   setCurrency,
@@ -409,6 +409,10 @@ return (
           </IonCardHeader>
           <IonCardContent>
             <IonList>
+              <IonItem button onClick={() => history.push('/widgets')}>
+                <IonIcon icon={apps} slot="start" color="primary" />
+                <IonLabel>{t('widgets.settingsEntry')}</IonLabel>
+              </IonItem>
               <IonItem button onClick={handleReplayTour}>
                 <IonIcon icon={play} slot="start" color="primary" />
                 <IonLabel>{t('settings.replayTour')}</IonLabel>

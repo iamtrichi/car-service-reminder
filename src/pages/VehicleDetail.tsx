@@ -63,12 +63,14 @@ import { interstitial } from '../services/admobUtilits';
 import { searchCarImages } from '../services/imageService';
 import type { PexelsPhoto } from '../services/imageService';
 import ImageSelectModal from '../components/ImageSelectModal';
+import { useWidgetSuggestions } from '../components/WidgetSuggestions';
 
 const VehicleDetail: React.FC = () => {
   const { vehicleId } = useParams<{ vehicleId: string }>();
   const history = useHistory();
   const location = useLocation();
   const { t } = useTranslation();
+  const { maybeSuggest } = useWidgetSuggestions();
   const {
     vehicles,
     serviceIntervals,
@@ -350,6 +352,9 @@ const VehicleDetail: React.FC = () => {
     setRecordWorkshop('');
     setToastMsg(t('vehicleDetail.toastServiceRecorded'));
     setShowToast(true);
+    window.setTimeout(() => {
+      void maybeSuggest('services');
+    }, 1600);
   };
 
   const handleConfirmDeleteService = () => {
@@ -423,6 +428,9 @@ const VehicleDetail: React.FC = () => {
     setShowAddCustomService(false);
     setToastMsg(t('vehicleDetail.toastCustomServiceAdded'));
     setShowToast(true);
+    window.setTimeout(() => {
+      void maybeSuggest('services');
+    }, 1600);
   };
 
   const handleDeleteVehicle = () => {

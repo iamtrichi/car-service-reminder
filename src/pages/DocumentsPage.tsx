@@ -37,6 +37,7 @@ import {
 } from '../services/documentService';
 import { formatCurrency, getCurrencySymbol } from '../services/currencyService';
 import { resumeBanner, hideBanner } from '../services/admobUtilits';
+import { useWidgetSuggestions } from '../components/WidgetSuggestions';
 
 const STATUS_SORT_ORDER: Record<DocumentStatus, number> = {
   expired: 0,
@@ -60,6 +61,7 @@ const DocumentsPage: React.FC = () => {
   const { vehicleId } = useParams<{ vehicleId: string }>();
   const history = useHistory();
   const { t } = useTranslation();
+  const { maybeSuggest } = useWidgetSuggestions();
 
   const vehicles = useVehicleStore(s => s.vehicles);
   const vehicleDocuments = useVehicleStore(s => s.vehicleDocuments);
@@ -212,6 +214,12 @@ const DocumentsPage: React.FC = () => {
     if (editId) updateVehicleDocument(doc);
     else addVehicleDocument(doc);
     setShowModal(false);
+    // A priced document is an expense - offer the expense widget afterwards.
+    if ((costNum || 0) > 0) {
+      window.setTimeout(() => {
+        void maybeSuggest('expenses');
+      }, 1600);
+    }
   };
 
   const handleDelete = () => {

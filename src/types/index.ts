@@ -216,7 +216,7 @@ interface Adjustment {
   months?: number;
 }
 
-export type PagePath = '/dashboard' | '/add-vehicle' | '/vehicle' | '/reminders' | '/settings';
+export type PagePath = '/dashboard' | '/add-vehicle' | '/vehicle' | '/reminders' | '/settings' | '/widgets';
 
 export const SERVICE_TYPE_LABELS: Record<ServiceType, string> = {
   [ServiceType.OIL_CHANGE]: 'Oil Change',

@@ -13,7 +13,7 @@ import {
   IonSelectOption,
 } from '@ionic/react';
 import { useHistory, useLocation } from 'react-router-dom';
-import { car, home, notifications, globe, mail, settings, statsChart } from 'ionicons/icons';
+import { car, home, notifications, globe, mail, settings, statsChart, apps } from 'ionicons/icons';
 import { menuController } from '@ionic/core/components';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
@@ -36,6 +36,7 @@ const Menu: React.FC = () => {
     { path: '/add-vehicle', label: t('menu.addVehicle'), icon: car, color: 'medium' },
     { path: '/reminders', label: t('menu.reminders'), icon: notifications, color: 'warning' },
     { path: '/statistics', label: t('vehicleDetail.tabExpenses'), icon: statsChart, color: 'success' },
+    { path: '/widgets', label: t('widgets.menuLabel'), icon: apps, color: 'secondary' },
   ];
 
   const currentLang = i18n.language?.startsWith('fr')

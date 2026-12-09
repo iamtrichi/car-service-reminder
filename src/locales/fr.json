@@ -573,7 +573,64 @@
     "lastRefreshedHours": "Actualisé il y a {{n}} h",
     "refresh": "Actualiser"
   },
-    "tour": {
+  "widgets": {
+    "pageTitle": "Widgets de l'écran d'accueil",
+    "pageSubtitle": "Les informations de votre voiture, toujours à portée de main.",
+    "dashboardTitle": "Votre voiture, toujours visible d'un coup d'œil",
+    "dashboardDesc": "Ajoutez un widget à l'écran d'accueil pour voir les rappels d'entretien, la consommation et les dépenses sans ouvrir l'application.",
+    "dashboardAdd": "Ajouter un widget",
+    "dashboardExplore": "Découvrir les widgets",
+    "dashboardDismiss": "Masquer",
+    "compactTitle": "Complétez vos widgets",
+    "compactDesc": "Encore {{count}} types de widgets disponibles",
+    "installed": "Installé",
+    "installedCount": "{{count}} installés",
+    "notInstalled": "Non ajouté",
+    "addToHome": "Ajouter à l'écran d'accueil",
+    "addAnother": "Ajouter un autre",
+    "alreadyInstalledHint": "Ce widget est déjà sur votre écran d'accueil. Vous pouvez en ajouter un autre.",
+    "manualHint": "Votre lanceur ne permet pas d'ajouter des widgets depuis l'application. Appuyez longuement sur une zone vide de l'écran d'accueil, choisissez Widgets, puis Car Service Reminder.",
+    "pinUnsupportedTitle": "Ajouter depuis l'écran d'accueil",
+    "pinUnsupportedMessage": "Votre lanceur ne permet pas d'ajouter des widgets depuis l'application. Appuyez longuement sur une zone vide de l'écran d'accueil, choisissez Widgets, puis Car Service Reminder.",
+    "pinUnsupportedOk": "Compris",
+    "pinRequested": "Vérifiez votre écran d'accueil pour placer le widget",
+    "refreshA11y": "Actualiser l'état des widgets",
+    "footerHint": "Les widgets se mettent à jour automatiquement lorsque les données de votre véhicule changent.",
+    "categories": {
+      "services": "Widgets d'entretien",
+      "fuel": "Widget carburant",
+      "expenses": "Widget dépenses",
+      "combined": "Widgets de synthèse"
+    },
+    "descriptions": {
+      "services": "Votre prochain entretien et l'état de votre voiture en un coup d'œil.",
+      "fuel": "Votre dernière consommation de carburant, directement sur l'écran d'accueil.",
+      "expenses": "Les dépenses du mois sans ouvrir l'application.",
+      "combined": "Un aperçu compact de votre voiture, du kilométrage et du logo."
+    },
+    "sizes": {
+      "small": "Petit",
+      "wide": "Large",
+      "large": "Grand",
+      "tall": "Haut"
+    },
+    "suggestion": {
+      "fuelTitle": "Suivre le carburant d'un coup d'œil ?",
+      "fuelMessage": "Ajoutez le widget carburant pour voir votre consommation et les dépenses de carburant du mois sur l'écran d'accueil.",
+      "servicesTitle": "Garder les entretiens à l'œil ?",
+      "servicesMessage": "Ajoutez un widget d'entretien pour voir votre prochaine révision et l'état de votre voiture sans ouvrir l'application.",
+      "expensesTitle": "Voir les dépenses d'un coup d'œil ?",
+      "expensesMessage": "Ajoutez le widget dépenses pour consulter le total du mois directement depuis l'écran d'accueil.",
+      "later": "Plus tard",
+      "explore": "Découvrir les widgets"
+    },
+    "menuLabel": "Widgets",
+    "settingsEntry": "Widgets de l'écran d'accueil",
+    "previewCarName": "Ma voiture",
+    "previewBrand": "Marque",
+    "previewModel": "Modèle"
+  },
+  "tour": {
     "welcomeTitle": "Faire une visite rapide ?",
     "welcomeDesc": "Nous vous guiderons pour ajouter votre premier véhicule, vos documents, vos pleins et vos dépenses. Cela ne prend qu'une minute.",
     "welcomeStart": "Commencer",

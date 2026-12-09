@@ -1,0 +1,501 @@
+/* Home-screen widget previews: faithful CSS recreations of the native
+   RemoteViews layouts (see android/app/src/main/res/layout/widget_*.xml),
+   using the same palette as android/app/src/main/res/values/colors.xml. */
+
+.wp-frame {
+  --wp-bg: #ffffff;
+  --wp-bg2: #f3f6fa;
+  --wp-text: #202124;
+  --wp-muted: #737373;
+  --wp-divider: #e5e7eb;
+  --wp-primary: #1761a0;
+  --wp-ok: #25834a;
+  --wp-warn: #c27a16;
+  --wp-danger: #d64545;
+  --wp-fuel-bg: #fff7ed;
+  --wp-fuel-label: #9a3412;
+  --wp-fuel-accent: #ea580c;
+  --wp-exp-bg: #eff6ff;
+  --wp-exp-label: #1e40af;
+  --wp-exp-accent: #2563eb;
+  --wp-btn: #f3f6fa;
+  --wp-on-primary: #ffffff;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: var(--wp-bg);
+  color: var(--wp-text);
+  border: 1px solid var(--wp-divider);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.1);
+  font-family: inherit;
+  line-height: 1.2;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wp-frame {
+    --wp-bg: #1c1c1e;
+    --wp-bg2: #2c2c2e;
+    --wp-text: #f2f2f2;
+    --wp-muted: #b0b0b0;
+    --wp-divider: #3a3a3c;
+    --wp-primary: #2680c2;
+    --wp-ok: #4caf7a;
+    --wp-warn: #e0a64a;
+    --wp-danger: #e57373;
+    --wp-fuel-bg: #3b2417;
+    --wp-fuel-label: #fdba74;
+    --wp-fuel-accent: #fb923c;
+    --wp-exp-bg: #16243b;
+    --wp-exp-label: #93c5fd;
+    --wp-exp-accent: #60a5fa;
+    --wp-btn: #2c2c2e;
+    --wp-on-primary: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.wp-frame * {
+  box-sizing: border-box;
+}
+
+/* Sizes (match targetCellWidth/Height in widget_*_info.xml) */
+.wp-service_compact {
+  width: 100%;
+  max-width: 176px;
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+}
+.wp-service_medium {
+  width: 100%;
+  max-width: 248px;
+  aspect-ratio: 2 / 1;
+  padding: 9px;
+}
+.wp-service_large {
+  width: 100%;
+  max-width: 210px;
+  aspect-ratio: 1 / 1;
+  padding: 11px;
+}
+.wp-service_tall {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1 / 1.18;
+  padding: 11px;
+}
+.wp-overview {
+  width: 100%;
+  max-width: 176px;
+  aspect-ratio: 1 / 1;
+  padding: 12px;
+}
+.wp-model_mileage {
+  width: 100%;
+  max-width: 232px;
+  aspect-ratio: 2 / 1;
+  padding: 11px;
+}
+.wp-logo,
+.wp-fuel,
+.wp-expenses {
+  width: 100%;
+  max-width: 96px;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+}
+
+/* Header */
+.wp-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.wp-photo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wp-bg2);
+  color: var(--wp-primary);
+}
+.wp-photo ion-icon {
+  font-size: 18px;
+}
+.wp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wp-names {
+  flex: 1;
+  min-width: 0;
+}
+.wp-name {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-sub {
+  font-size: 9px;
+  color: var(--wp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-health {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.wp-ring {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--wp-ok);
+}
+.wp-ring-warn {
+  border-color: var(--wp-warn);
+}
+.wp-ring-danger {
+  border-color: var(--wp-danger);
+}
+.wp-health-label {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--wp-ok);
+}
+.wp-health-label-warn {
+  color: var(--wp-warn);
+}
+
+.wp-divider {
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--wp-divider);
+  margin: 6px 0;
+}
+
+/* Next-service card */
+.wp-next {
+  background: var(--wp-bg2);
+  border-radius: 12px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.wp-next-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wp-ok);
+  flex-shrink: 0;
+}
+.wp-dot-warn {
+  background: var(--wp-warn);
+}
+.wp-dot-danger {
+  background: var(--wp-danger);
+}
+.wp-next-title {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-spacer {
+  flex: 1;
+  min-height: 2px;
+}
+.wp-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--wp-divider);
+  overflow: hidden;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.wp-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--wp-ok);
+}
+
+/* Fuel / expense rows */
+.wp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 10px;
+  padding: 5px 7px;
+  margin-top: 5px;
+  min-width: 0;
+}
+.wp-row ion-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.wp-row-fuel {
+  background: var(--wp-fuel-bg);
+  color: var(--wp-fuel-label);
+}
+.wp-row-exp {
+  background: var(--wp-exp-bg);
+  color: var(--wp-exp-label);
+}
+.wp-row-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 9px;
+  color: inherit;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-row-value {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--wp-text);
+  white-space: nowrap;
+}
+
+/* Quick actions */
+.wp-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.wp-action {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 2px;
+  border-radius: 8px;
+  background: var(--wp-btn);
+  color: var(--wp-text);
+  font-size: 8px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-action-primary {
+  background: var(--wp-primary);
+  color: var(--wp-on-primary);
+}
+
+.wp-body-row {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+.wp-body-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.wp-grow {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Maintenance list (large / tall) */
+.wp-maint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.wp-maint-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.wp-maint-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wp-maint-title {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Overview */
+.wp-overview-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.wp-logo-circle {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid var(--wp-ok);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wp-bg2);
+  color: var(--wp-primary);
+}
+.wp-logo-circle ion-icon {
+  font-size: 20px;
+}
+.wp-overview-brand {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-overview-model {
+  font-size: 10px;
+  color: var(--wp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-health-inline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+.wp-health-inline .wp-ring {
+  width: 10px;
+  height: 10px;
+  border-width: 2px;
+}
+.wp-health-inline span:last-child {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--wp-ok);
+}
+.wp-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  min-width: 0;
+}
+.wp-stat-label {
+  font-size: 9px;
+  color: var(--wp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-stat-value {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wp-stat-value-primary {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--wp-primary);
+}
+
+/* Model & mileage */
+.wp-model-title {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-mileage-card {
+  margin-top: 6px;
+  background: var(--wp-bg2);
+  border-radius: 10px;
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wp-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 1x1 widgets */
+.wp-small-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 0;
+}
+.wp-small-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+  color: var(--wp-muted);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-small-label ion-icon {
+  font-size: 12px;
+}
+.wp-small-label.fuel {
+  color: var(--wp-fuel-label);
+}
+.wp-small-label.expense {
+  color: var(--wp-exp-label);
+}
+.wp-small-value {
+  font-size: 16px;
+  font-weight: 700;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* Dashboard promo request: render previews slightly denser */
+.wp-promo {
+  border-radius: 14px;
+}
+.wp-promo .wp-divider {
+  margin: 5px 0;
+}

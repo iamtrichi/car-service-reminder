@@ -573,7 +573,64 @@
     "lastRefreshedHours": "Actualizado hace {{n}} h",
     "refresh": "Actualizar"
   },
-    "tour": {
+  "widgets": {
+    "pageTitle": "Widgets de la pantalla de inicio",
+    "pageSubtitle": "La información de tu coche, siempre a mano.",
+    "dashboardTitle": "Tu coche, siempre a la vista",
+    "dashboardDesc": "Añade un widget a la pantalla de inicio para ver recordatorios de mantenimiento, consumo y gastos sin abrir la app.",
+    "dashboardAdd": "Añadir widget",
+    "dashboardExplore": "Explorar widgets",
+    "dashboardDismiss": "Ocultar",
+    "compactTitle": "Completa tus widgets",
+    "compactDesc": "Aún quedan {{count}} tipos de widgets disponibles",
+    "installed": "Instalado",
+    "installedCount": "{{count}} instalados",
+    "notInstalled": "No añadido",
+    "addToHome": "Añadir a la pantalla de inicio",
+    "addAnother": "Añadir otro",
+    "alreadyInstalledHint": "Este widget ya está en tu pantalla de inicio. Puedes añadir otra copia.",
+    "manualHint": "Tu launcher no permite añadir widgets desde la app. Mantén pulsada una zona vacía de la pantalla de inicio, elige Widgets y selecciona Car Service Reminder.",
+    "pinUnsupportedTitle": "Añadir desde la pantalla de inicio",
+    "pinUnsupportedMessage": "Tu launcher no permite añadir widgets desde la app. Mantén pulsada una zona vacía de la pantalla de inicio, elige Widgets y selecciona Car Service Reminder.",
+    "pinUnsupportedOk": "Entendido",
+    "pinRequested": "Revisa tu pantalla de inicio para colocar el widget",
+    "refreshA11y": "Actualizar estado de los widgets",
+    "footerHint": "Los widgets se actualizan automáticamente cuando cambian los datos de tu coche.",
+    "categories": {
+      "services": "Widgets de mantenimiento",
+      "fuel": "Widget de combustible",
+      "expenses": "Widget de gastos",
+      "combined": "Widgets de resumen"
+    },
+    "descriptions": {
+      "services": "Tu próximo mantenimiento y el estado del coche de un vistazo.",
+      "fuel": "Tu último consumo de combustible, directamente en la pantalla de inicio.",
+      "expenses": "Los gastos de este mes sin abrir la app.",
+      "combined": "Un resumen compacto de tu coche, kilometraje y logo."
+    },
+    "sizes": {
+      "small": "Pequeño",
+      "wide": "Ancho",
+      "large": "Grande",
+      "tall": "Alto"
+    },
+    "suggestion": {
+      "fuelTitle": "¿Controlar el combustible de un vistazo?",
+      "fuelMessage": "Añade el widget de combustible para ver tu consumo y el gasto del mes en la pantalla de inicio.",
+      "servicesTitle": "¿Mantener el mantenimiento a la vista?",
+      "servicesMessage": "Añade un widget de mantenimiento para ver tu próxima revisión y el estado del coche sin abrir la app.",
+      "expensesTitle": "¿Ver los gastos de un vistazo?",
+      "expensesMessage": "Añade el widget de gastos para consultar el total del mes desde la pantalla de inicio.",
+      "later": "Más tarde",
+      "explore": "Explorar widgets"
+    },
+    "menuLabel": "Widgets",
+    "settingsEntry": "Widgets de la pantalla de inicio",
+    "previewCarName": "Mi coche",
+    "previewBrand": "Marca",
+    "previewModel": "Modelo"
+  },
+  "tour": {
     "welcomeTitle": "¿Hacer un recorrido rápido?",
     "welcomeDesc": "Te guiaremos para añadir tu primer vehículo, documentos, repostajes y gastos. Solo toma un minuto.",
     "welcomeStart": "Empezar",

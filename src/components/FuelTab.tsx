@@ -27,6 +27,7 @@ import { useVehicleStore } from '../store/vehicleStore';
 import { FuelRecord, EnergyType } from '../types';
 import { calcFuelConsumption, sortFuelRecords, getVehicleEnergyType } from '../services/fuelService';
 import { formatCurrency, getCurrencySymbol } from '../services/currencyService';
+import { useWidgetSuggestions } from './WidgetSuggestions';
 
 interface Props {
   vehicleId: string;
@@ -41,6 +42,7 @@ interface Handle {
 
 const FuelTab = forwardRef<Handle, Props>(({ vehicleId, currentMileage, overrideShowModal = false, overrideShowModalFunc = (show: boolean) => { overrideShowModal = show } }, ref) => {
   const { t } = useTranslation();
+  const { maybeSuggest } = useWidgetSuggestions();
   const fuelRecords = useVehicleStore(s => s.fuelRecords);
   const vehicles = useVehicleStore(s => s.vehicles);
   const addFuelRecord = useVehicleStore(s => s.addFuelRecord);
@@ -132,6 +134,10 @@ const FuelTab = forwardRef<Handle, Props>(({ vehicleId, currentMileage, override
     overrideShowModalFunc(false);
     setToastMsg(t(activeEnergy === 'electric' ? 'charging.recordAdded' : 'fuel.recordAdded'));
     setShowToast(true);
+    // Contextual widget suggestion after a successful save (never on edit).
+    window.setTimeout(() => {
+      void maybeSuggest('fuel');
+    }, 1600);
   };
 
   const handleDelete = () => {

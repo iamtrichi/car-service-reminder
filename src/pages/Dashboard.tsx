@@ -33,6 +33,8 @@ import { WalkthroughContext } from '../App';
 import { calculateReminderStatus, ReminderStatus } from '../services/reminderService';
 import { interstitial, resumeBanner, hideBanner } from '../services/admobUtilits';
 import NotificationBanner from '../components/NotificationBanner';
+import WidgetPromoCard from '../components/WidgetPromoCard';
+import { useWidgetStatusStore } from '../store/widgetStatusStore';
 
 const Dashboard: React.FC = () => {
   const history = useHistory();
@@ -82,6 +84,7 @@ const Dashboard: React.FC = () => {
 
   useIonViewWillEnter(() => {
     resumeBanner();
+    void useWidgetStatusStore.getState().refresh();
   });
 
   useIonViewWillLeave(() => {
@@ -141,6 +144,7 @@ const Dashboard: React.FC = () => {
       </IonHeader>
       <IonContent  style={{'--background': '#f8f9fa'}}>
         <NotificationBanner />
+        {!isTourActive && <WidgetPromoCard />}
         {/* First-launch tour opt-in: inline card (no dimming, page stays
             usable). Only in the genuinely-empty state, after data finished
             loading, and hidden again once the spotlight tour starts. */}

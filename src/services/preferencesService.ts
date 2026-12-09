@@ -35,6 +35,8 @@ const KNOWN_KEYS = [
   'csr_permission_prompt_shown',
   'csr_ad_consent',
   'csr_walkthrough_shown',
+  'csr_widget_promo_dismissed',
+  'csr_widget_suggestion_state',
 ];
 
 /**
