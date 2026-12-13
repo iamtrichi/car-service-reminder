@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Vehicle, ServiceInterval, ServiceRecord, FuelRecord, VehicleDocument } from '../types';
+import { Vehicle, ServiceInterval, ServiceRecord, FuelRecord, VehicleDocument, Trip } from '../types';
 import * as storage from '../services/storageService';
 
 /** Forward-only mileage sync: bump vehicle.currentMileage to mileage (never rolls back) and persist only when it increased. */
@@ -21,6 +21,7 @@ interface VehicleState {
   serviceRecords: ServiceRecord[];
   fuelRecords: FuelRecord[];
   vehicleDocuments: VehicleDocument[];
+  trips: Trip[];
   loading: boolean;
 
   loadData: () => void;
@@ -28,6 +29,11 @@ interface VehicleState {
   updateVehicle: (vehicle: Vehicle) => void;
   deleteVehicle: (id: string) => void;
   updateMileage: (vehicleId: string, mileage: number) => void;
+  addMileage: (vehicleId: string, deltaKm: number) => void;
+  updateLastParked: (vehicleId: string, data: { lat?: number; lng?: number; address?: string }) => void;
+  addTrip: (trip: Trip) => void;
+  verifyTrip: (tripId: string) => void;
+  deleteTrip: (tripId: string, rollback?: boolean) => void;
   updateServiceInterval: (interval: ServiceInterval) => void;
   updateServiceIntervals: (vehicleId: string, intervals: ServiceInterval[]) => void;
   addServiceRecord: (record: ServiceRecord) => void;
@@ -50,6 +56,7 @@ export const useVehicleStore = create<VehicleState>((set, get) => ({
   serviceRecords: [],
   fuelRecords: [],
   vehicleDocuments: [],
+  trips: [],
   loading: true,
 
   loadData: () => {
@@ -58,7 +65,8 @@ export const useVehicleStore = create<VehicleState>((set, get) => ({
     const serviceRecords = storage.getServiceRecords();
     const fuelRecords = storage.getFuelRecords();
     const vehicleDocuments = storage.getVehicleDocuments();
-    set({ vehicles, serviceIntervals, serviceRecords, fuelRecords, vehicleDocuments, loading: false });
+    const trips = storage.getTrips();
+    set({ vehicles, serviceIntervals, serviceRecords, fuelRecords, vehicleDocuments, trips, loading: false });
   },
 
   addVehicle: (vehicle: Vehicle, intervals: ServiceInterval[]) => {
@@ -85,6 +93,7 @@ export const useVehicleStore = create<VehicleState>((set, get) => ({
       serviceRecords: state.serviceRecords.filter(r => r.vehicleId !== id),
       fuelRecords: state.fuelRecords.filter(fr => fr.vehicleId !== id),
       vehicleDocuments: state.vehicleDocuments.filter(d => d.vehicleId !== id),
+      trips: state.trips.filter(t => t.vehicleId !== id),
     }));
   },
 
@@ -95,6 +104,85 @@ export const useVehicleStore = create<VehicleState>((set, get) => ({
       );
       const vehicle = vehicles.find(v => v.id === vehicleId);
       if (vehicle) storage.saveVehicle(vehicle);
+      return { vehicles };
+    });
+  },
+
+  /** Forward-only helper used by automatic trip verification. */
+  addMileage: (vehicleId: string, deltaKm: number) => {
+    if (!deltaKm || deltaKm <= 0) return;
+    set(state => {
+      const vehicles = state.vehicles.map(v => {
+        if (v.id === vehicleId) {
+          const updated = {
+            ...v,
+            currentMileage: Math.max(v.currentMileage, Math.round(v.currentMileage + deltaKm)),
+          };
+          storage.saveVehicle(updated);
+          return updated;
+        }
+        return v;
+      });
+      return { vehicles };
+    });
+  },
+
+  updateLastParked: (vehicleId, data) => {
+    set(state => {
+      const vehicles = state.vehicles.map(v => {
+        if (v.id === vehicleId) {
+          const updated = {
+            ...v,
+            lastParkedAt: data.address ?? v.lastParkedAt,
+            lastParkedLat: data.lat ?? v.lastParkedLat,
+            lastParkedLng: data.lng ?? v.lastParkedLng,
+          };
+          storage.saveVehicle(updated);
+          return updated;
+        }
+        return v;
+      });
+      return { vehicles };
+    });
+  },
+
+  addTrip: (trip: Trip) => {
+    storage.saveTrip(trip);
+    set(state => ({ trips: [...state.trips, trip] }));
+  },
+
+  verifyTrip: (tripId: string) => {
+    const trip = get().trips.find(t => t.id === tripId);
+    if (!trip || trip.status === 'verified') return;
+    const updated: Trip = {
+      ...trip,
+      status: 'verified',
+      appliedAt: new Date().toISOString(),
+    };
+    storage.saveTrip(updated);
+    set(state => ({
+      trips: state.trips.map(t => (t.id === tripId ? updated : t)),
+    }));
+    get().addMileage(trip.vehicleId, trip.distanceKm);
+  },
+
+  deleteTrip: (tripId: string, rollback = false) => {
+    const trip = get().trips.find(t => t.id === tripId);
+    storage.deleteTrip(tripId);
+    set(state => ({ trips: state.trips.filter(t => t.id !== tripId) }));
+    if (!rollback || !trip || trip.status !== 'verified') return;
+    set(state => {
+      const vehicles = state.vehicles.map(v => {
+        if (v.id === trip.vehicleId) {
+          const updated = {
+            ...v,
+            currentMileage: Math.max(0, Math.round(v.currentMileage - trip.distanceKm)),
+          };
+          storage.saveVehicle(updated);
+          return updated;
+        }
+        return v;
+      });
       return { vehicles };
     });
   },

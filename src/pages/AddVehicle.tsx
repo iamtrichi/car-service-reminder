@@ -22,7 +22,7 @@ import {
   IonChip,
 } from '@ionic/react';
 import { useTranslation } from 'react-i18next';
-import { scan, car, chevronForward, alertCircle, time, checkmark } from 'ionicons/icons';
+import { scan, car, chevronForward, alertCircle, time, checkmark, close } from 'ionicons/icons';
 import { useHistory, useParams } from 'react-router-dom';
 import { useVehicleStore } from '../store/vehicleStore';
 import { decodeVin, isValidVin } from '../services/vinService';
@@ -31,6 +31,8 @@ import { getRecommendedIntervals, getMakes, getModelsForMake, getEngineVariantsF
 import { Vehicle, ServiceInterval, VinDecodeResult, EngineVariant } from '../types';
 import SearchSelectModal, { SelectOption } from '../components/SearchSelectModal';
 import EngineDetailModal from '../components/EngineDetailModal';
+import { CarConnection, isCarTrackingAvailable } from '../services/carConnection';
+import { requestAutoMileagePermissions, setAutoMileageEnabled } from '../services/autoMileageService';
 import { addMonths, differenceInDays, parseISO } from 'date-fns';
 
 interface AddVehicleParams {
@@ -59,6 +61,10 @@ const AddVehicle: React.FC = () => {
   const [lastServiceMileage, setLastServiceMileage] = useState<number>(0);
   const [lastServiceDate, setLastServiceDate] = useState(new Date().toISOString().split('T')[0]);
   const [vin, setVin] = useState('');
+  const [bluetoothDeviceAddress, setBluetoothDeviceAddress] = useState('');
+  const [bluetoothDeviceName, setBluetoothDeviceName] = useState('');
+  const [deviceOptions, setDeviceOptions] = useState<SelectOption[]>([]);
+  const [showDeviceModal, setShowDeviceModal] = useState(false);
 
   const [decoding, setDecoding] = useState(false);
   const [generating, setGenerating] = useState(false);
@@ -166,6 +172,8 @@ const AddVehicle: React.FC = () => {
         setCurrentMileage(v.currentMileage);
         setPurchaseDate(v.purchaseDate || new Date().toISOString().split('T')[0]);
         setVin(v.vin || '');
+        setBluetoothDeviceAddress(v.bluetoothDeviceAddress || '');
+        setBluetoothDeviceName(v.bluetoothDeviceName || '');
         if (v.hp) {
           setSelectedEngine({
             engineCode: v.engineCode || '',
@@ -270,6 +278,37 @@ const AddVehicle: React.FC = () => {
   const handleModelSelect = (value: string) => {
     setModel(value);
     setShowModelModal(false);
+  };
+
+  const handleDeviceSelect = (address: string) => {
+    const option = deviceOptions.find(o => o.value === address);
+    setBluetoothDeviceAddress(address);
+    setBluetoothDeviceName(option?.label || address);
+    // Assigning a car device is the user's intent to enable automatic mileage.
+    setAutoMileageEnabled(true);
+    setShowDeviceModal(false);
+  };
+
+  const openDevicePicker = async () => {
+    if (!isCarTrackingAvailable()) {
+      setToastMsg(t('trips.bluetoothUnavailable'));
+      setShowToast(true);
+      return;
+    }
+    try {
+      await requestAutoMileagePermissions();
+      const response = await CarConnection.getPairedDevices();
+      const options: SelectOption[] = (response.devices || []).map(device => ({
+        value: device.address,
+        label: device.name || device.address,
+        detail: device.address,
+      }));
+      setDeviceOptions(options);
+      setShowDeviceModal(true);
+    } catch (error) {
+      setToastMsg(t('trips.bluetoothError'));
+      setShowToast(true);
+    }
   };
 
   const handleDecodeVin = async () => {
@@ -532,6 +571,11 @@ const AddVehicle: React.FC = () => {
         gearboxOilType: selectedEngine?.gearboxOilType ?? existingVehicle?.gearboxOilType,
         gearboxOilCapacity: selectedEngine?.gearboxOilCapacity ?? existingVehicle?.gearboxOilCapacity,
         imageUrl: existingVehicle?.imageUrl,
+        bluetoothDeviceAddress: bluetoothDeviceAddress || undefined,
+        bluetoothDeviceName: bluetoothDeviceName || undefined,
+        lastParkedAt: existingVehicle?.lastParkedAt,
+        lastParkedLat: existingVehicle?.lastParkedLat,
+        lastParkedLng: existingVehicle?.lastParkedLng,
       };
       updateVehicle(vehicle);
       updateServiceIntervals(vehicleId, activeIntervals.map(i => ({ ...i, vehicleId })));
@@ -559,6 +603,8 @@ const AddVehicle: React.FC = () => {
         coolantType: selectedEngine?.coolantType,
         gearboxOilType: selectedEngine?.gearboxOilType,
         gearboxOilCapacity: selectedEngine?.gearboxOilCapacity,
+        bluetoothDeviceAddress: bluetoothDeviceAddress || undefined,
+        bluetoothDeviceName: bluetoothDeviceName || undefined,
       };
 
       const intervals = activeIntervals.map(i => ({
@@ -742,6 +788,26 @@ const AddVehicle: React.FC = () => {
               value={purchaseDate}
               onIonChange={e => setPurchaseDate(e.detail.value || new Date().toISOString().split('T')[0])}
             />
+          </IonItem>
+          <IonItem button detail onClick={openDevicePicker}>
+            <IonLabel>
+              <h3>{t('trips.carBluetooth')}</h3>
+              <p>{bluetoothDeviceName || t('trips.carBluetoothHint')}</p>
+            </IonLabel>
+            {bluetoothDeviceAddress && (
+              <IonButton
+                slot="end"
+                fill="clear"
+                color="medium"
+                onClick={e => {
+                  e.stopPropagation();
+                  setBluetoothDeviceAddress('');
+                  setBluetoothDeviceName('');
+                }}
+              >
+                <IonIcon icon={close} slot="icon-only" />
+              </IonButton>
+            )}
           </IonItem>
           {/* Common last service fields — shared across all intervals */}
           <IonItem>
@@ -942,6 +1008,15 @@ const AddVehicle: React.FC = () => {
           options={engineData}
           searchPlaceholder={t('addVehicle.searchEngine')}
           allowCustom
+        />
+
+        <SearchSelectModal
+          isOpen={showDeviceModal}
+          onClose={() => setShowDeviceModal(false)}
+          onSelect={handleDeviceSelect}
+          title={t('trips.selectCarBluetooth')}
+          options={deviceOptions}
+          searchPlaceholder={t('trips.searchCarBluetooth')}
         />
 
         {/* Engine Detail Modal for custom engines */}

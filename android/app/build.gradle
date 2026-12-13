@@ -65,6 +65,9 @@ dependencies {
 
     // Play Core In-App Updates
     implementation 'com.google.android.play:app-update:2.1.0'
+
+    // Automatic mileage: fused location for trip tracking
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
 }
 
 apply from: 'capacitor.build.gradle'

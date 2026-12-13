@@ -62,6 +62,7 @@ import Settings from './pages/Settings';
 import Statistics from './pages/Statistics';
 import FuelPage from './pages/FuelPage';
 import DocumentsPage from './pages/DocumentsPage';
+import TripsPage from './pages/TripsPage';
 import WidgetsPage from './pages/WidgetsPage';
 import { WidgetSuggestionsProvider } from './components/WidgetSuggestions';
 import { useWidgetStatusStore } from './store/widgetStatusStore';
@@ -70,6 +71,11 @@ import { useBackButton } from './hooks/useBackButton';
 import { primeCurrencyDetection } from './services/currencyService';
 import { useAdLoadingStore } from './store/adLoadingStore';
 import { openPlayStore } from './services/appUpdateService';
+import {
+  initAutoMileage,
+  reconcilePendingTrips,
+  syncAutoMileageConfig,
+} from './services/autoMileageService';
 import VersionCheckGate from './components/VersionCheckGate';
 
 setupIonicReact();
@@ -217,6 +223,7 @@ const AppContent: React.FC<{ onFirstLaunchPrompt: () => void }> = ({ onFirstLaun
         <Route exact path="/vehicle/:vehicleId" component={VehicleDetail} />
         <Route exact path="/vehicle/:vehicleId/fuel" component={FuelPage} />
         <Route exact path="/vehicle/:vehicleId/documents" component={DocumentsPage} />
+        <Route exact path="/vehicle/:vehicleId/trips" component={TripsPage} />
         <Route exact path="/reminders" component={Reminders} />
         <Route exact path="/contact-us" component={ContactUs} />
         <Route exact path="/notification-schedule" component={NotificationSchedule} />
@@ -276,8 +283,10 @@ const App: React.FC = () => {
     initPreferencesCache().then(() => {
       // Load vehicles/store data once cache is ready
       loadData();
+      initAutoMileage().catch(() => {});
     }).catch(() => {
       loadData();
+      initAutoMileage().catch(() => {});
     });
 
     // Preload make/model data to keep make selections snappy
@@ -320,6 +329,12 @@ const App: React.FC = () => {
     publishCurrentWidget();
   }, [loading, vehicles, serviceIntervals, serviceRecords, fuelRecords, vehicleDocuments]);
 
+  // Keep the native address→vehicle mapping in sync with edits to vehicles.
+  useEffect(() => {
+    if (loading) return;
+    syncAutoMileageConfig(vehicles).catch(() => {});
+  }, [loading, vehicles]);
+
   // Refresh the widget when the app returns to the foreground so date/month
   // rollovers and any changes made elsewhere are reflected.
   useEffect(() => {
@@ -328,6 +343,9 @@ const App: React.FC = () => {
         publishCurrentWidget();
         // The user may have added/removed a widget on the launcher.
         void useWidgetStatusStore.getState().refresh();
+        // Turn any trips recorded while the app was in the background into
+        // "needs review" entries.
+        reconcilePendingTrips().catch(() => {});
       }
     });
     return () => {

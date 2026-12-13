@@ -27,6 +27,8 @@ const KNOWN_KEYS = [
   'csr_service_records',
   'csr_fuel_records',
   'csr_vehicle_documents',
+  'csr_trips',
+  'csr_auto_mileage_enabled',
   'csr_currency',
   'csr_notifications_enabled',
   'csr_notification_interval',

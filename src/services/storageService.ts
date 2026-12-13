@@ -1,4 +1,4 @@
-import { Vehicle, ServiceInterval, ServiceRecord, FuelRecord, VehicleDocument } from '../types';
+import { Vehicle, ServiceInterval, ServiceRecord, FuelRecord, VehicleDocument, Trip } from '../types';
 import { getItem, setItem } from './preferencesService';
 
 const STORAGE_KEYS = {
@@ -7,6 +7,7 @@ const STORAGE_KEYS = {
   serviceRecords: 'csr_service_records',
   fuelRecords: 'csr_fuel_records',
   vehicleDocuments: 'csr_vehicle_documents',
+  trips: 'csr_trips',
 };
 
 function getArray<T>(key: string): T[] {
@@ -46,6 +47,8 @@ export function deleteVehicle(id: string): void {
   setArray(STORAGE_KEYS.fuelRecords, fuelRecords);
   const vehicleDocuments = getVehicleDocuments().filter(d => d.vehicleId !== id);
   setArray(STORAGE_KEYS.vehicleDocuments, vehicleDocuments);
+  const trips = getTrips().filter(t => t.vehicleId !== id);
+  setArray(STORAGE_KEYS.trips, trips);
 }
 
 // Service Intervals
@@ -152,4 +155,29 @@ export function saveVehicleDocument(document: VehicleDocument): void {
 export function deleteVehicleDocument(id: string): void {
   const documents = getVehicleDocuments().filter(d => d.id !== id);
   setArray(STORAGE_KEYS.vehicleDocuments, documents);
+}
+
+// Trips
+export function getTrips(): Trip[] {
+  return getArray<Trip>(STORAGE_KEYS.trips);
+}
+
+export function getTripsByVehicle(vehicleId: string): Trip[] {
+  return getTrips().filter(t => t.vehicleId === vehicleId);
+}
+
+export function saveTrip(trip: Trip): void {
+  const trips = getTrips();
+  const idx = trips.findIndex(t => t.id === trip.id);
+  if (idx >= 0) {
+    trips[idx] = trip;
+  } else {
+    trips.push(trip);
+  }
+  setArray(STORAGE_KEYS.trips, trips);
+}
+
+export function deleteTrip(id: string): void {
+  const trips = getTrips().filter(t => t.id !== id);
+  setArray(STORAGE_KEYS.trips, trips);
 }

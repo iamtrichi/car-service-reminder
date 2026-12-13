@@ -50,6 +50,27 @@ export interface Vehicle {
   coolantType?: string;
   gearboxOilType?: string;
   gearboxOilCapacity?: string;
+  bluetoothDeviceAddress?: string;
+  bluetoothDeviceName?: string;
+  lastParkedAt?: string;
+  lastParkedLat?: number;
+  lastParkedLng?: number;
+}
+
+export type TripStatus = 'needs_review' | 'verified';
+
+export interface Trip {
+  id: string;
+  vehicleId: string;
+  startedAt: string; // ISO timestamp
+  endedAt: string; // ISO timestamp
+  distanceKm: number; // GPS-estimated distance of the trip
+  status: TripStatus;
+  parkedAt?: string; // reverse-geocoded place / address (or "lat, lng" fallback)
+  parkedLat?: number;
+  parkedLng?: number;
+  appliedAt?: string; // set when the trip is verified (mileage added)
+  source: 'auto' | 'manual';
 }
 
 export interface ServiceInterval {

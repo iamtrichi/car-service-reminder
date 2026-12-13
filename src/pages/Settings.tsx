@@ -24,7 +24,7 @@ import {
   IonToggle,
 } from '@ionic/react';
 import { useTranslation } from 'react-i18next';
-import { wallet, shieldCheckmark, notifications, alarm, documentText, construct, search, checkmark, chevronForward, play, apps } from 'ionicons/icons';
+import { wallet, shieldCheckmark, notifications, alarm, documentText, construct, search, checkmark, chevronForward, play, apps, navigate } from 'ionicons/icons';
 import {
   getCurrency,
   setCurrency,
@@ -61,6 +61,13 @@ import {
 } from '../services/notificationService';
 import { useVehicleStore } from '../store/vehicleStore';
 import { removeItem } from '../services/preferencesService';
+import {
+  isAutoMileageEnabled,
+  setAutoMileageEnabled,
+  requestAutoMileagePermissions,
+  syncAutoMileageConfig,
+} from '../services/autoMileageService';
+import { isCarTrackingAvailable } from '../services/carConnection';
 
 const Settings: React.FC = () => {
   const { t } = useTranslation();
@@ -73,6 +80,8 @@ const Settings: React.FC = () => {
   const vehicleDocuments = useVehicleStore(s => s.vehicleDocuments);
   const serviceIntervals = useVehicleStore(s => s.serviceIntervals);
   const [isNotifLoading, setIsNotifLoading] = useState(false);
+  const [autoMileage, setAutoMileage] = useState(() => isAutoMileageEnabled());
+  const canTrack = isCarTrackingAvailable();
   const [weeklySpending, setWeeklySpending] = useState(() => getWeeklySpendingPreference());
   const [documentRenewal, setDocumentRenewal] = useState(() => getDocumentRenewalPreference());
   const [serviceSoon, setServiceSoon] = useState(() => getServiceSoonPreference());
@@ -123,6 +132,23 @@ const Settings: React.FC = () => {
       setToastMsg(t('settings.savedToast', { currency: value }));
     }
     setShowToast(true);
+  };
+
+  const handleAutoMileageToggle = async (enabled: boolean) => {
+    setAutoMileage(enabled);
+    setAutoMileageEnabled(enabled);
+    try {
+      if (enabled) {
+        const granted = await requestAutoMileagePermissions();
+        if (!granted) {
+          setToastMsg(t('autoMileage.permissionDenied'));
+          setShowToast(true);
+        }
+      }
+      await syncAutoMileageConfig(vehicles);
+    } catch (error) {
+      console.error('Error toggling automatic mileage:', error);
+    }
   };
 
   const handleReplayTour = () => {
@@ -399,6 +425,43 @@ return (
                 <IonLabel>{t('menu.notificationSchedule')}</IonLabel>
               </IonItem>
             </IonList>
+          </IonCardContent>
+        </IonCard>
+
+        {/* Automatic mileage */}
+        <IonCard style={{ margin: '12px' }}>
+          <IonCardContent>
+            <div style={{ textAlign: 'center', marginBottom: '12px', marginTop: '8px' }}>
+              <IonIcon icon={navigate} style={{ fontSize: '48px', color: 'var(--ion-color-primary)' }} />
+              <h2 style={{ fontWeight: 600, margin: '8px 0' }}>{t('autoMileage.title')}</h2>
+              <IonText color="medium">
+                <p style={{ margin: 0, fontSize: '13px' }}>{t('autoMileage.desc')}</p>
+              </IonText>
+            </div>
+
+            <IonList inset style={{ marginTop: '12px' }}>
+              <IonItem lines="none">
+                <IonIcon icon={navigate} slot="start" color="primary" />
+                <IonLabel>
+                  <h3 style={{ fontSize: '14px', fontWeight: 600 }}>{t('autoMileage.toggle')}</h3>
+                  <p style={{ fontSize: '12px', color: 'var(--ion-color-medium)', margin: 0 }}>
+                    {t('autoMileage.toggleDesc')}
+                  </p>
+                </IonLabel>
+                <IonToggle
+                  slot="end"
+                  checked={autoMileage}
+                  disabled={!canTrack}
+                  onIonChange={e => handleAutoMileageToggle(!!e.detail.checked)}
+                />
+              </IonItem>
+            </IonList>
+
+            {!canTrack && (
+              <p style={{ fontSize: '12px', color: 'var(--ion-color-medium)', marginTop: '8px' }}>
+                {t('autoMileage.androidOnly')}
+              </p>
+            )}
           </IonCardContent>
         </IonCard>
 

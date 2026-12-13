@@ -48,6 +48,7 @@ import {
   chevronBack,
   car as carIcon,
   carSport,
+  navigate,
 } from 'ionicons/icons';
 import { useVehicleStore } from '../store/vehicleStore';
 import { calculateReminderStatus, formatRemaining, getUpcomingServiceForecast } from '../services/reminderService';
@@ -59,6 +60,7 @@ import EngineDetailModal from '../components/EngineDetailModal';
 import ExpensesTab from '../components/ExpensesTab';
 import FuelSummaryCard from '../components/FuelSummaryCard';
 import DocumentsCard from '../components/DocumentsCard';
+import RecentTripsCard from '../components/RecentTripsCard';
 import { interstitial } from '../services/admobUtilits';
 import { searchCarImages } from '../services/imageService';
 import type { PexelsPhoto } from '../services/imageService';
@@ -723,6 +725,19 @@ const VehicleDetail: React.FC = () => {
                 <IonIcon icon={create} color="medium" style={{ marginLeft: '8px', fontSize: 'larger', verticalAlign: 'middle' }} />
               </h2>
             </div>
+            {vehicle.lastParkedAt && (
+              <div style={{ marginTop: '10px', display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
+                <IonIcon icon={navigate} color="medium" style={{ marginTop: '2px' }} />
+                <div style={{ minWidth: 0 }}>
+                  <p style={{ color: 'var(--ion-color-medium)', fontSize: '12px', margin: 0 }}>
+                    {t('trips.lastParkedAt')}
+                  </p>
+                  <p style={{ fontWeight: 500, fontSize: '13px', margin: '2px 0 0' }}>
+                    {vehicle.lastParkedAt}
+                  </p>
+                </div>
+              </div>
+            )}
           </IonCardContent>
         </IonCard>
         {/* Tabs: upcoming / intervals / fluids / history */}
@@ -854,6 +869,11 @@ const VehicleDetail: React.FC = () => {
               vehicleId={vehicle.id}
               onOpen={() => history.push(`/vehicle/${vehicle.id}/documents`)}
               data-tour="documents-card"
+            />
+            {/* Recent trips card -> opens dedicated trips page */}
+            <RecentTripsCard
+              vehicleId={vehicle.id}
+              onOpen={() => history.push(`/vehicle/${vehicle.id}/trips`)}
             />
             <IonList>
               {forecast.length === 0 ? (

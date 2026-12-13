@@ -27,6 +27,7 @@ public class MainActivity extends BridgeActivity {
         // registerPlugin() afterwards are invisible to the web layer
         // ("plugin is not implemented on android").
         initialPlugins.add(WidgetBridgePlugin.class);
+        initialPlugins.add(CarConnectionPlugin.class);
 
         // Must run AFTER super.onCreate: Capacitor's BridgeActivity applies
         // AppTheme.NoActionBar inside super.onCreate. Calling enable() earlier
