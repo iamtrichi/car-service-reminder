@@ -1,0 +1,161 @@
+<en-US>
+Automatic mileage tracking is here.
+- Pair your car's Bluetooth with a vehicle in the app
+- Trips are recorded in the background while you drive
+- Review each trip and tap Verify to add the distance
+- See the distance, the time and where you parked
+- Your vehicle page also shows where you last parked
+</en-US>
+
+<ar>
+تتبع المسافة تلقائيًا أصبح متاحًا الآن.
+- اربط بلوتوث سيارتك بمركبة داخل التطبيق
+- تُسجَّل الرحلات في الخلفية أثناء القيادة
+- راجع كل رحلة واضغط تحقق لإضافة المسافة
+- اطّلع على المسافة والوقت ومكان ركن السيارة
+- تعرض صفحة مركبتك أيضًا آخر مكان ركنت فيه
+</ar>
+
+<da-DK>
+Automatisk kilometertracking er her.
+- Kobl bilens Bluetooth til et køretøj i appen
+- Ture registreres i baggrunden, mens du kører
+- Gennemgå hver tur, og tryk Bekræft for at tilføje afstanden
+- Se afstanden, tidspunktet og hvor du parkerede
+- Din bils side viser også, hvor du sidst parkerede
+</da-DK>
+
+<de-DE>
+Automatische Kilometererfassung ist da.
+- Verbinde das Bluetooth deines Autos in der App mit einem Fahrzeug
+- Fahrten werden während der Fahrt im Hintergrund aufgezeichnet
+- Prüfe jede Fahrt und tippe auf Bestätigen, um die Strecke hinzuzufügen
+- Sieh Strecke, Uhrzeit und den Parkplatz
+- Deine Fahrzeugseite zeigt außerdem, wo du zuletzt geparkt hast
+</de-DE>
+
+<es-419>
+El registro automático del kilometraje ya está disponible.
+- Vincula el Bluetooth de tu coche a un vehículo en la app
+- Los trayectos se registran en segundo plano mientras conduces
+- Revisa cada trayecto y pulsa Verificar para añadir la distancia
+- Consulta la distancia, la hora y dónde estacionaste
+- La página de tu vehículo también muestra dónde estacionaste por última vez
+</es-419>
+
+<es-ES>
+El registro automático del kilometraje ya está disponible.
+- Vincula el Bluetooth de tu coche a un vehículo en la app
+- Los trayectos se registran en segundo plano mientras conduces
+- Revisa cada trayecto y pulsa Verificar para añadir la distancia
+- Consulta la distancia, la hora y dónde aparcaste
+- La página de tu vehículo también muestra dónde aparcaste por última vez
+</es-ES>
+
+<fa>
+ردیابی خودکار مسافت پیموده‌شده اضافه شد.
+- بلوتوث خودروی خود را در برنامه به یک وسیله نقلیه متصل کنید
+- سفرها هنگام رانندگی در پس‌زمینه ثبت می‌شوند
+- هر سفر را بررسی کنید و برای افزودن مسافت، «تأیید» را بزنید
+- مسافت، زمان و محل پارک را ببینید
+- صفحه خودروی شما نیز آخرین محل پارک را نشان می‌دهد
+</fa>
+
+<fr-FR>
+Le suivi automatique du kilométrage est arrivé.
+- Associez le Bluetooth de votre voiture à un véhicule dans l'app
+- Les trajets sont enregistrés en arrière-plan pendant que vous roulez
+- Vérifiez chaque trajet et appuyez sur Vérifier pour ajouter la distance
+- Consultez la distance, l'heure et le lieu de stationnement
+- La page de votre véhicule indique aussi où vous vous êtes garé la dernière fois
+</fr-FR>
+
+<hi-IN>
+स्वचालित माइलेज ट्रैकिंग अब उपलब्ध है।
+- ऐप में अपनी कार का ब्लूटूथ किसी वाहन से जोड़ें
+- गाड़ी चलाते समय यात्राएँ बैकग्राउंड में रिकॉर्ड होती हैं
+- हर यात्रा की समीक्षा करें और दूरी जोड़ने के लिए सत्यापित करें पर टैप करें
+- दूरी, समय और पार्किंग की जगह देखें
+- आपके वाहन पृष्ठ पर पिछली पार्किंग की जगह भी दिखती है
+</hi-IN>
+
+<id>
+Pelacakan jarak tempuh otomatis kini hadir.
+- Hubungkan Bluetooth mobil Anda ke kendaraan di aplikasi
+- Perjalanan direkam di latar belakang saat Anda mengemudi
+- Tinjau setiap perjalanan dan ketuk Verifikasi untuk menambahkan jaraknya
+- Lihat jarak, waktu, dan lokasi parkir
+- Halaman kendaraan Anda juga menampilkan lokasi parkir terakhir
+</id>
+
+<it-IT>
+Il monitoraggio automatico del chilometraggio è arrivato.
+- Collega il Bluetooth dell'auto a un veicolo nell'app
+- I viaggi vengono registrati in background mentre guidi
+- Controlla ogni viaggio e tocca Verifica per aggiungere la distanza
+- Vedi distanza, orario e dove hai parcheggiato
+- La pagina del veicolo mostra anche dove hai parcheggiato l'ultima volta
+</it-IT>
+
+<ja-JP>
+自動走行距離トラッキングが登場しました。
+- アプリで車のBluetoothを車両にリンクします
+- 運転中はバックグラウンドで走行が記録されます
+- 各走行を確認し、「確認」をタップして距離を追加します
+- 距離、時刻、駐車場所を確認できます
+- 車両ページには前回の駐車場所も表示されます
+</ja-JP>
+
+<ko-KR>
+자동 주행거리 추적이 추가되었습니다.
+- 앱에서 차량의 블루투스를 차량에 연결하세요
+- 주행 중에는 백그라운드에서 이동이 기록됩니다
+- 각 이동을 검토하고 '확인'을 눌러 거리를 추가하세요
+- 거리, 시간, 주차 위치를 확인하세요
+- 차량 페이지에서 마지막 주차 위치도 볼 수 있습니다
+</ko-KR>
+
+<nl-NL>
+Automatische kilometertracking is er.
+- Koppel de Bluetooth van je auto aan een voertuig in de app
+- Ritten worden op de achtergrond vastgelegd terwijl je rijdt
+- Bekijk elke rit en tik op Verifiëren om de afstand toe te voegen
+- Zie de afstand, de tijd en waar je hebt geparkeerd
+- Je voertuigpagina toont ook waar je laatst hebt geparkeerd
+</nl-NL>
+
+<ru-RU>
+Автоматический учёт пробега уже доступен.
+- Свяжите Bluetooth автомобиля с транспортным средством в приложении
+- Поездки записываются в фоне во время движения
+- Просмотрите каждую поездку и нажмите «Подтвердить», чтобы добавить расстояние
+- Смотрите расстояние, время и место парковки
+- На странице автомобиля также показано последнее место парковки
+</ru-RU>
+
+<sv-SE>
+Automatisk milspårning är här.
+- Koppla bilens Bluetooth till ett fordon i appen
+- Resor registreras i bakgrunden medan du kör
+- Granska varje resa och tryck på Verifiera för att lägga till sträckan
+- Se sträckan, tiden och var du parkerade
+- Din fordonssida visar också var du parkerade senast
+</sv-SE>
+
+<tr-TR>
+Otomatik kilometre takibi geldi.
+- Aracınızın Bluetooth'unu uygulamada bir araca bağlayın
+- Sürüş sırasında yolculuklar arka planda kaydedilir
+- Her yolculuğu inceleyin ve mesafeyi eklemek için Doğrula'ya dokunun
+- Mesafeyi, saati ve park ettiğiniz yeri görün
+- Araç sayfanız son park ettiğiniz yeri de gösterir
+</tr-TR>
+
+<zh-CN>
+自动里程追踪功能来了。
+- 在应用中将汽车的蓝牙与车辆关联
+- 行驶时会在后台自动记录行程
+- 查看每段行程，点按“确认”即可添加里程
+- 查看距离、时间和停车位置
+- 车辆页面还会显示上次停车的位置
+</zh-CN>
